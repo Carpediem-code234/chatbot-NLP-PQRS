@@ -24,7 +24,9 @@ def limpiar(data: pd.DataFrame):
 
 
 def particion_por_plantilla(d: pd.DataFrame, seed: int = SEED, con_val: bool = True) -> pd.Series:
-    """Para cada intención, reparte sus plantillas: 1 a test, 1 a val (si con_val) y el resto a train.
+    """Para cada intención, reparte sus plantillas: 20 % a test, 20 % a val (si con_val) y el resto a train.
+
+    Cada conjunto recibe al menos una plantilla por intención.
 
     Ninguna plantilla aparece en dos particiones (evita la fuga detectada en la Fase 1)."""
     rng = np.random.RandomState(seed)

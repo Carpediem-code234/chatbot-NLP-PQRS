@@ -26,7 +26,7 @@ def evaluar(modelo, D: pd.DataFrame, y_col: str = "tipo_pqrs") -> dict:
 
 
 def robustez(constructores: dict, d: pd.DataFrame, externo: pd.DataFrame, semillas=range(10)) -> pd.DataFrame:
-    """Repite el experimento con varias particiones por plantilla (1 plantilla por intención a test)."""
+    """Repite el experimento con varias particiones por plantilla (20 % de las plantillas de cada intención a test)."""
     filas = []
     for seed in semillas:
         split = particion_por_plantilla(d, seed, con_val=False)
@@ -49,6 +49,10 @@ def curva_umbral(modelo, D: pd.DataFrame, taus=np.round(np.arange(0.2, 0.96, 0.0
                          for t in taus])
 
 
-def elegir_tau(curva: pd.DataFrame, objetivo: float = 0.90, defecto: float = 0.6) -> float:
+def elegir_tau(curva: pd.DataFrame, objetivo: float = 0.95, defecto: float = 0.6) -> float:
+    """Menor τ cuya accuracy en lo que el modelo decide solo alcanza `objetivo` en validación.
+
+    El objetivo es 95 % y no 90 %: con el dataset ampliado la validación ya supera el 90 % con cualquier τ,
+    y la regla R2 dejaría de preguntar aunque en test la exactitud sea ~79 %."""
     cand = curva[curva.accuracy_decididos >= objetivo]
     return float(cand.tau.iloc[0]) if len(cand) else defecto

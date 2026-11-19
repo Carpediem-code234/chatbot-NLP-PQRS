@@ -17,9 +17,11 @@ MODELO = MODELS / "modelo_pqrs_m3.joblib"
 SEED = 42
 CLASES = ["Peticion", "Queja", "Reclamo", "Sugerencia", "Otro"]
 
-# Hiperparámetros elegidos en la Fase 2 (GridSearchCV con GroupKFold por plantilla; ver results/experimentos.csv)
-HP_M1 = {"C": 30, "ngram_range": (1, 1)}
-HP_M3 = {"C": 3.0, "char_rng": (3, 5), "usar_meta": True}
+# Hiperparámetros elegidos con `python -m src.ajustar` sobre el dataset actual
+# (GridSearchCV con GroupKFold por plantilla, solo en train; ver results/experimentos.csv)
+HP_M1 = {"C": 3, "ngram_range": (1, 2)}
+HP_M2 = {"alpha": 0.3}
+HP_M3 = {"C": 0.1, "char_rng": (2, 5), "usar_meta": True}
 
-# Umbral de confianza de la regla R2, elegido en validación (accuracy >= 90 % en lo que el modelo decide solo)
-TAU = 0.80
+# El umbral τ de la regla R2 no se fija aquí: `python -m src.entrenar` lo elige en validación
+# (menor τ con accuracy >= 90 % en lo que el modelo decide solo) y lo guarda junto al modelo.

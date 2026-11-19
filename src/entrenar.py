@@ -5,9 +5,10 @@ Uso:
     python -m src.entrenar --rapido      # sin el experimento de 10 particiones
 
 Salidas:
-    results/resultados_modelos.csv       métricas por modelo y conjunto (val, test, externo)
+    results/resultados_modelos.csv       métricas por modelo y conjunto (train, val, test, externo)
     results/robustez_10_particiones.csv  F1-macro en 10 particiones por plantilla
     results/umbral_tau.csv               curva cobertura/accuracy del umbral en validación
+    results/figuras/                     F1 por modelo, matrices de confusión, umbral τ, robustez
     models/modelo_pqrs_m3.joblib         M3 reentrenado con todos los datos + umbral τ
 """
 import argparse
@@ -18,6 +19,7 @@ import pandas as pd
 from src.config import MODELO, MODELS, RESULTS
 from src.datos import cargar_todo
 from src.evaluacion import curva_umbral, elegir_tau, evaluar, robustez
+from src.figuras import fig_f1_por_modelo, fig_matrices_m3, fig_robustez, fig_umbral
 from src.modelos import MODELOS, m1_baseline, m2_nb, m3_propuesto
 
 
@@ -36,23 +38,32 @@ def main():
     for nombre, ctor in MODELOS.items():
         m = ctor().fit(train, train.tipo_pqrs)
         modelos[nombre] = m
-        for conj, X in [("val", val), ("test", test), ("externo", ext)]:
+        for conj, X in [("train", train), ("val", val), ("test", test), ("externo", ext)]:
             filas.append({"modelo": nombre, "conjunto": conj, **evaluar(m, X)})
     res = pd.DataFrame(filas)
     res.round(4).to_csv(RESULTS / "resultados_modelos.csv", index=False)
-    print("\nF1-macro (partición principal):")
-    print(res.pivot(index="modelo", columns="conjunto", values="F1_macro")[["val", "test", "externo"]].round(3).to_string())
+    piv = res.pivot(index="modelo", columns="conjunto", values="F1_macro")[["train", "val", "test", "externo"]]
+    piv["brecha train-test"] = piv.train - piv.test
+    print("\nF1-macro (partición principal; la brecha train-test mide el sobreajuste):")
+    print(piv.round(3).to_string())
+    fig_f1_por_modelo(res)
+    fig_matrices_m3(modelos["M3 Propuesto"], test, ext)
 
     if not a.rapido:
         rob = robustez({"M1 Baseline": m1_baseline, "M2 ComplementNB": m2_nb, "M3 Propuesto": m3_propuesto}, d, ext)
         rob.to_csv(RESULTS / "robustez_10_particiones.csv", index=False)
         print("\nF1-macro en 10 particiones (media ± desv.):")
         print(rob.groupby("modelo")[["test (plantillas no vistas)", "test externo"]].agg(["mean", "std"]).round(3).to_string())
+        fig_robustez(rob)
 
     curva = curva_umbral(modelos["M3 Propuesto"], val)
     curva.to_csv(RESULTS / "umbral_tau.csv", index=False)
     tau = elegir_tau(curva)
-    print(f"\nUmbral τ elegido en validación: {tau}")
+    fila = curva.set_index("tau").loc[tau]
+    print(f"\nUmbral τ elegido en validación: {tau} (cobertura {fila.cobertura:.0%}, "
+          f"accuracy en lo decidido {fila.accuracy_decididos:.0%})")
+    fig_umbral({"val": curva, "test": curva_umbral(modelos["M3 Propuesto"], test),
+                "externo": curva_umbral(modelos["M3 Propuesto"], ext)}, tau)
 
     final_tipo = m3_propuesto().fit(d, d.tipo_pqrs)
     final_int = m3_propuesto().fit(d, d.intencion)

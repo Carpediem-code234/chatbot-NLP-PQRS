@@ -32,7 +32,7 @@ def test_modelos_superan_al_piso(D, m3):
 
 
 def test_m3_reproduce_resultado_fase2(D, m3):
-    """Regresión: F1-macro de M3 en validación reportado en la Fase 2 (0.657)."""
+    """Regresión: F1-macro de M3 en validación con los hiperparámetros de src/config.py (umbral mínimo)."""
     assert f1(m3, D["val"]) >= 0.75
 
 

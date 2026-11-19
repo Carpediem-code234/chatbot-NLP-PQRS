@@ -1,4 +1,4 @@
-"""Definición de los modelos comparados en la Fase 2.
+"""Definición de los modelos comparados (hiperparámetros en src/config.py).
 
 M0  Clase mayoritaria (piso de referencia)
 M1  Baseline: TF-IDF de palabras sobre texto crudo + regresión logística
@@ -16,7 +16,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
-from src.config import HP_M1, HP_M3, SEED
+from src.config import HP_M1, HP_M2, HP_M3, SEED
 from src.preprocesamiento import COLS_META
 
 
@@ -43,7 +43,7 @@ def m1_baseline(C=HP_M1["C"], ngram_range=HP_M1["ngram_range"]):
                      ("clf", LogisticRegression(C=C, max_iter=3000, class_weight="balanced", random_state=SEED))])
 
 
-def m2_nb(alpha=0.05):
+def m2_nb(alpha=HP_M2["alpha"]):
     return Pipeline([("sel", Columna("texto")),
                      ("tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2), sublinear_tf=True)),
                      ("clf", ComplementNB(alpha=alpha))])
