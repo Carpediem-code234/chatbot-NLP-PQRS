@@ -63,7 +63,7 @@ def modelo():
 
 @pytest.fixture
 def bot(tmp_path, modelo):
-    return Dialogo(Almacen(tmp_path / "t.db"), modelo)
+    return Dialogo(Almacen(tmp_path / "t.db"), modelo, exigir_consentimiento=False)
 
 
 def charla(bot, tel, *mensajes):
@@ -154,6 +154,7 @@ SECRETO = "secreto-de-prueba"
 @pytest.fixture
 def cliente(tmp_path):
     cfg = Config(wa_token="x", phone_number_id="1", verify_token="tok", app_secret=SECRETO, admin_token="adm",
+                 exigir_consentimiento=False,
                  db_path=tmp_path / "api.db", modelo_path=MODELO)
     wa = FalsoWhatsApp()
     with TestClient(crear_app(cfg, wa)) as c:
@@ -194,7 +195,7 @@ def test_conversacion_por_webhook_y_deduplicacion(cliente):
     assert len(cliente.wa.enviados) == 1 and "reclamo" in cliente.wa.enviados[0][1]
     post_firmado(cliente, webhook([msg_texto(2, "si")]))
     post_firmado(cliente, webhook([msg_texto(3, "12345678")]))
-    assert "PQRS-" in cliente.wa.enviados[-1][1]
+    assert "PQRS-" in cliente.wa.enviados[-2][1] and cliente.wa.enviados[-1][1] == M.ALGO_MAS   # radicado y cierre
     assert cliente.wa.leidos == ["wamid.1", "wamid.2", "wamid.3"]
 
 

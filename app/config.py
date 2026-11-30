@@ -29,6 +29,14 @@ class Config:
     admins_wa: frozenset = field(default_factory=lambda: frozenset(
         "".join(c for c in n if c.isdigit()) for n in os.getenv("ADMIN_WA", "").split(",") if n.strip()))
 
+    # Inactividad: aviso "¿sigues ahí?" a los MINUTOS_AVISO; cierre a los MINUTOS_SESION
+    minutos_aviso: int = field(default_factory=lambda: int(os.getenv("MINUTOS_AVISO", "").strip() or "10"))
+    segundos_revision: int = 60          # cada cuánto se revisan las conversaciones inactivas
+    # Traductor wayuunaiki → español (app/traductor_wayuu.py): se usa si el modelo está en models/traductor_wayuu/
+    usar_traductor: bool = field(default_factory=lambda: os.getenv("USAR_TRADUCTOR_WAYUU", "1").strip() != "0")
+    # Pedir la autorización de tratamiento de datos antes de atender (solo se desactiva en pruebas)
+    exigir_consentimiento: bool = True
+
     def advertencias(self):
         faltan = [n for n, v in [("WA_TOKEN", self.wa_token), ("PHONE_NUMBER_ID", self.phone_number_id),
                                  ("VERIFY_TOKEN", self.verify_token)] if not v]

@@ -18,7 +18,7 @@ def modelo():
 @pytest.fixture
 def bot(tmp_path, modelo, monkeypatch):
     monkeypatch.setattr(R, "REGISTROS_NUEVOS", tmp_path / "registros_nuevos.csv")
-    return Dialogo(Almacen(tmp_path / "t.db"), modelo, admins={ADMIN})
+    return Dialogo(Almacen(tmp_path / "t.db"), modelo, admins={ADMIN}, exigir_consentimiento=False)
 
 
 def charla(bot, tel, *mensajes):
@@ -85,7 +85,7 @@ def test_reentrena_al_guardar_y_recarga_modelo(tmp_path, modelo, monkeypatch):
             return True
 
     monkeypatch.setattr(dlg, "Reentrenador", FalsoReentrenador)
-    bot = Dialogo(Almacen(tmp_path / "t.db"), modelo, admins={ADMIN}, modelo_path=MODELO,
+    bot = Dialogo(Almacen(tmp_path / "t.db"), modelo, admins={ADMIN}, modelo_path=MODELO, exigir_consentimiento=False,
                   notificar=lambda tel, txt: avisos.append(txt))
     r = charla(bot, ADMIN, "#nuevo", "necesito que me den la cita de control prenatal en uribia", "1", "1", "2", "1")
     assert "Guardado" in r[0] and "Reentrenando" in r[1]

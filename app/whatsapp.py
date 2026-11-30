@@ -46,14 +46,28 @@ def extraer_mensajes(payload: dict) -> list[MensajeEntrante]:
     return salida
 
 
+def payload_botones(telefono: str, cuerpo: str, botones) -> dict:
+    """Cuerpo de un mensaje interactivo de tipo 'button' (WhatsApp admite hasta 3 botones de 20 caracteres)."""
+    return {"messaging_product": "whatsapp", "recipient_type": "individual", "to": telefono, "type": "interactive",
+            "interactive": {"type": "button", "body": {"text": cuerpo[:1024]},
+                            "action": {"buttons": [{"type": "reply", "reply": {"id": str(i), "title": t[:20]}}
+                                                   for i, t in list(botones)[:3]]}}}
+
+
 class ClienteWhatsApp:
     def __init__(self, token: str, phone_number_id: str, graph_version: str = "v23.0"):
         self.url = f"https://graph.facebook.com/{graph_version}/{phone_number_id}/messages"
         self.headers = {"Authorization": f"Bearer {token}"}
 
     async def enviar_texto(self, telefono: str, cuerpo: str) -> bool:
-        payload = {"messaging_product": "whatsapp", "recipient_type": "individual", "to": telefono,
-                   "type": "text", "text": {"preview_url": False, "body": cuerpo}}
+        return await self._enviar({"messaging_product": "whatsapp", "recipient_type": "individual", "to": telefono,
+                                   "type": "text", "text": {"preview_url": False, "body": cuerpo}})
+
+    async def enviar_botones(self, telefono: str, cuerpo: str, botones) -> bool:
+        """Mensaje con botones de respuesta. Al tocar uno llega un mensaje 'interactive' con su id."""
+        return await self._enviar(payload_botones(telefono, cuerpo, botones))
+
+    async def _enviar(self, payload: dict) -> bool:
         try:
             async with httpx.AsyncClient(timeout=15) as cli:
                 r = await cli.post(self.url, json=payload, headers=self.headers)

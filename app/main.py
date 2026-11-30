@@ -15,6 +15,8 @@ from pydantic import BaseModel, Field
 
 from app import mensajes as M
 from app.almacen import ESTADOS_PQRS, Almacen
+from app import traductor_wayuu
+from app.inactividad import revisar_inactivas
 from app.config import Config
 from app.dialogo import Dialogo, Modelo
 from app.seguridad import revisar
@@ -39,6 +41,16 @@ def _notificador(app):
         asyncio.run_coroutine_threadsafe(app.state.wa.enviar_texto(tel, texto), loop)
     return notificar
 
+async def _vigilar_inactividad(app: FastAPI, cfg: Config):
+    """Cada `segundos_revision`: avisa a quien dejó un trámite a medias y cierra lo que venció."""
+    while True:
+        try:
+            await revisar_inactivas(app.state.db, app.state.wa, cfg.minutos_aviso, cfg.minutos_sesion)
+        except Exception:
+            log.exception("Error revisando conversaciones inactivas")
+        await asyncio.sleep(cfg.segundos_revision)
+
+
 def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
     cfg = config or Config()
 
@@ -51,10 +63,14 @@ def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
         app.state.db.limpiar_procesados()
         app.state.modelo = Modelo(cfg.modelo_path)
         app.state.dialogo = Dialogo(app.state.db, app.state.modelo, cfg.minutos_sesion, cfg.admins_wa,
-            modelo_path=cfg.modelo_path, notificar=_notificador(app))
+            modelo_path=cfg.modelo_path, notificar=_notificador(app),
+            exigir_consentimiento=cfg.exigir_consentimiento,
+            traductor=traductor_wayuu.obtener() if cfg.usar_traductor else None)
         app.state.wa = cliente or ClienteWhatsApp(cfg.wa_token, cfg.phone_number_id, cfg.graph_version)
         log.info("Bot listo · modelo %s · τ=%.2f · BD %s", cfg.modelo_path.name, app.state.modelo.tau, cfg.db_path)
+        vigilante = asyncio.create_task(_vigilar_inactividad(app, cfg))
         yield
+        vigilante.cancel()
 
     app = FastAPI(title="Chatbot PQRS Salud · WhatsApp", version="1.0.0", description=DESCRIPCION, lifespan=vida)
 
@@ -83,7 +99,11 @@ def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
             else:
                 respuestas = dialogo.responder(msg.telefono, msg.texto)
             for r in respuestas:
-                await wa.enviar_texto(msg.telefono, r)
+                botones = getattr(r, "botones", None)
+                if botones and hasattr(wa, "enviar_botones"):   # botones de WhatsApp; el texto ya trae los números
+                    await wa.enviar_botones(msg.telefono, str(r), botones)
+                else:
+                    await wa.enviar_texto(msg.telefono, str(r))
             log.info("%s · %r → %d respuesta(s)", msg.telefono[-4:].rjust(10, "*"), (msg.texto or msg.tipo)[:60],
                      len(respuestas))
         except Exception:
@@ -134,6 +154,11 @@ def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
              summary="Urgencias detectadas, solicitudes de agente y notas de voz recibidas")
     async def eventos(request: Request, tipo: Literal["urgencia", "agente", "audio"] | None = None):
         return request.app.state.db.listar_eventos(tipo)
+
+    @app.get("/api/consentimientos", tags=["Administración"], dependencies=[Depends(admin)],
+             summary="Historial de autorizaciones de tratamiento de datos (prueba de la autorización)")
+    async def consentimientos(request: Request, telefono: str | None = None):
+        return request.app.state.db.listar_consentimientos(telefono)
 
     @app.get("/api/pqrs/{radicado}", tags=["Administración"], dependencies=[Depends(admin)],
              summary="Consultar una PQRS")
