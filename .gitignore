@@ -34,6 +34,10 @@ notebooks/beto_lr*/
 Thumbs.db
 .vscode/
 .idea/
+.claude/
+
+# Auditoría técnica del proyecto: documentos de trabajo locales, no se publican
+AUDITORIA_PROYECTO/
 
 # Fase 3: base de datos de PQRS radicadas (contiene datos personales: NO versionar)
 data/*.db
