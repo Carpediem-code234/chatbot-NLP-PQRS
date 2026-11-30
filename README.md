@@ -28,7 +28,7 @@ mensaje de WhatsApp
    │                 wayuunaiki→español con glosario (tottoolu→médico, ayuulii→enfermo)
    ├─ modelo M3: TF-IDF palabras ∪ n-gramas de caracteres ∪ rasgos estructurales → SVM calibrada
    │
-   └─ R2  ¿confianza < τ (0,60)? ──► preguntar con botones: pedir / queja / reclamo / sugerencia
+   └─ R2  ¿confianza < τ (0,65)? ──► preguntar con botones: pedir / queja / reclamo / sugerencia
           si no ──► "Entendí que es un reclamo sobre un medicamento que no te entregaron. ¿Es correcto?"
                          │ sí
                          ├─ pide el documento (o "no tengo")
@@ -52,23 +52,33 @@ Además: las reglas de urgencia y de "hablar con un agente" funcionan en **cualq
 
 ## Resultados
 
-Dataset actual: **10.731 mensajes** sintéticos de **310 plantillas**, 5 tipos de PQRS y 23 intenciones (más 30 mensajes sin contenido para la regla R0). La partición es **por plantilla** (20 % test, 20 % validación de cada intención), de modo que validación y test solo tienen **plantillas nunca vistas en entrenamiento**; el test externo son 68 mensajes redactados a mano.
+Dataset actual: **10.728 mensajes** sintéticos de **309 plantillas**, 5 tipos de PQRS y 24 intenciones (23 que aprende el modelo más 30 mensajes sin contenido para la regla R0). La partición es **por plantilla** (20 % test, 20 % validación de cada intención), de modo que validación y test solo tienen **plantillas nunca vistas en entrenamiento**; el test externo son 68 mensajes redactados a mano.
 
-F1-macro en la clasificación del **tipo de PQRS** (5 clases), con los hiperparámetros reajustados sobre el dataset actual (`python -m src.ajustar`):
+F1-macro en la clasificación del **tipo de PQRS** (5 clases). Modelo reentrenado el 2026-11-30 con los hiperparámetros reajustados sobre el dataset actual (`python -m src.ajustar` y `python -m src.entrenar`):
 
-| Modelo | F1 train | F1 val | AUC val | F1 test (10 particiones) | F1 externo (10 particiones) |
-|---|---|---|---|---|---|
-| M0 · Clase mayoritaria | 0,112 | 0,093 | 0,500 | — | — |
-| M1 · Baseline: TF-IDF palabras + regresión logística | 1,000 | **0,903** | 0,992 | 0,877 ± 0,043 | 0,822 ± 0,026 |
-| M2 · TF-IDF + Naive Bayes complementario | 0,997 | 0,804 | 0,983 | 0,832 ± 0,038 | 0,790 ± 0,023 |
-| **M3 · Propuesto** (desplegado) | 0,999 | 0,843 | **0,994** | **0,884 ± 0,040** | **0,855 ± 0,029** |
+| Modelo | F1 train | F1 val | AUC val | F1 test | F1 externo | F1 test (10 particiones) | F1 externo (10 particiones) |
+|---|---|---|---|---|---|---|---|
+| M0 · Clase mayoritaria | 0,113 | 0,088 | 0,500 | 0,103 | 0,087 | — | — |
+| M1 · Baseline: TF-IDF palabras + regresión logística | 1,000 | **0,880** | 0,988 | **0,773** | **0,828** | **0,883 ± 0,041** | 0,832 ± 0,039 |
+| M2 · TF-IDF + Naive Bayes complementario | 0,996 | 0,797 | 0,993 | 0,737 | 0,743 | 0,829 ± 0,045 | 0,774 ± 0,026 |
+| **M3 · Propuesto** (desplegado) | 0,999 | 0,824 | 0,992 | 0,750 | 0,785 | 0,872 ± 0,042 | **0,852 ± 0,029** |
 
-- **Hiperparámetros** (GridSearchCV con `GroupKFold` por plantilla, solo sobre train): M1 `C=3`, bigramas; M2 `alpha=0,3`; M3 `C=0,1`, n-gramas de caracteres 2–5. Al reajustar, M3 sube de 0,809 a 0,843 en validación.
-- **M3 es el mejor en las 10 particiones**, por poco en plantillas no vistas (+0,007 sobre M1, dentro de la variación) y con más margen en el **test externo** redactado a mano (+0,033), que es lo más parecido a usuarios reales.
-- **Sobreajuste:** todos los modelos llegan a F1 ≈ 1,0 en train y caen a ≈ 0,75 en el test de la partición principal (brecha ≈ 0,25). Regularizar más no la cierra: con `C=0,01` M3 baja a 0,99 en train pero también a 0,72 en test, y con `C=0,001` a 0,88 y 0,64 (subajuste). los modelos memorizan las plantillas, y la brecha refleja la **poca diversidad de los datos**, no un mal ajuste. Se ve en `results/figuras/f1_por_modelo.png`.
-- **Punto débil: la clase *Otro*** (saludos, agradecimientos, fuera de dominio): recall 0,30 en test; la mayoría se confunde con *Queja* (`results/figuras/matrices_confusion_m3.png`).
-- **Umbral τ:** se elige en validación como el menor τ con ≥ 95 % de exactitud en lo que el bot decide solo: **τ = 0,60**. El bot decide solo en ~93 % de los mensajes de validación (exactitud 96 %), ~89 % en test (85 %) y ~91 % en el externo (82 %); el resto lo resuelve preguntando. El objetivo subió de 90 % a 95 % porque con el dataset ampliado la validación ya pasa el 90 % con cualquier τ y la regla R2 dejaba de preguntar.
-- La **intención fina** (23 clases) sigue siendo débil: F1 ≈ 0,58 en test y 0,56 en el externo con M3. El bot la usa solo para redactar la confirmación, que el usuario siempre valida.
+- **Hiperparámetros** (GridSearchCV con `GroupKFold` por plantilla, solo sobre train; bitácora en `results/experimentos.csv`): M1 `C=10`, unigramas; M2 `alpha=0,3`; M3 `C=0,1`, n-gramas de caracteres 3–5.
+- **M1 y M3 están empatados dentro de la variación.**
+  - M1 es mejor en la partición principal y en plantillas no vistas (0,883 frente a 0,872 en 10 particiones).
+  - M3 es mejor en el test externo (0,852 frente a 0,832).
+  - Se despliega M3 porque sus probabilidades calibradas alimentan la regla R2 y sus n-gramas de caracteres toleran errores de escritura.
+  - Ojo: el test externo ya no es independiente, porque el generador del dataset parafrasea algunos de sus errores.
+- **Sobreajuste:** todos los modelos llegan a F1 ≈ 1,0 en train y caen a 0,74–0,77 en test (brecha ≈ 0,23–0,26). Los modelos memorizan las plantillas; la brecha refleja la **poca diversidad de los datos sintéticos**. Se ve en `results/figuras/f1_por_modelo.png`.
+- **Punto débil: la clase *Otro*** (saludos, agradecimientos, fuera de dominio): recall 0,30 en test con M3 (`results/figuras/matrices_confusion_m3.png`). Las demás: Petición 0,76, Queja 0,76, Reclamo 0,99, Sugerencia 0,91.
+- **Umbral τ = 0,65:** se elige en validación como el menor τ con ≥ 95 % de exactitud en lo que el bot decide solo. Con ese valor decide solo en el 88 % de los mensajes de validación, con 96 % de exactitud; el resto lo resuelve preguntando (`results/umbral_tau.csv`).
+- La **intención fina** (23 clases) todavía no se evalúa en `src/entrenar.py`. El bot la usa solo para redactar la confirmación, que el usuario siempre valida.
+- **Prueba de punta a punta** (`python -m src.probar_conversaciones`: 99 mensajes y 35 conversaciones escritos aparte, que no se usan para entrenar):
+  - exactitud del tipo 92,0 % (F1-macro 0,919); con el modelo anterior, 85,1 %;
+  - el bot decide solo en el 89 % de las PQRS, con 95,5 % de exactitud;
+  - 35 de 35 conversaciones terminan como se espera;
+  - urgencias detectadas: 6 de 8.
+- **Wayuunaiki** (`python -m src.evaluar_traductor`, con wayuunaiki generado por el traductor a partir de esos mensajes, como aproximación): el tipo se acierta en el 37,9 % con solo el glosario y en el 69,0 % con el traductor wayuunaiki → español (`app/traductor_wayuu.py`).
 - Las métricas en `notebooks/02_modelado_PQRS.ipynb` corresponden al dataset anterior (≈ 3.100 mensajes); los valores vigentes son los de `results/`, que regeneran `python -m src.ajustar` y `python -m src.entrenar`.
 
 Bitácora de experimentos: `results/experimentos.csv` · métricas: `results/resultados_modelos.csv` · figuras: `results/figuras/`.
@@ -123,7 +133,7 @@ pip install -r requirements.txt
 
 python -m src.ajustar              # (opcional) reajusta hiperparámetros, ≈ 4 min; copiar los mejores a src/config.py
 python -m src.entrenar             # entrena, evalúa y guarda el modelo (≈ 2 min en CPU; --rapido omite las 10 particiones)
-python -m pytest                   # 97 pruebas (las del bot se omiten si no hay modelo entrenado)
+python -m pytest                   # 194 pruebas (las del bot se omiten si no hay modelo entrenado)
 python -m app.simular              # conversar con el bot en la terminal, sin WhatsApp
 ```
 
@@ -152,7 +162,7 @@ Para ejecutar el notebook 01 se necesita el corpus en `data/external/wayuu.zip`.
 
 ## Limitaciones
 
-- Datos sintéticos generados por plantillas: vocabulario reducido y métricas optimistas. La ampliación a 10.731 mensajes es combinatoria (mismas ideas con otras palabras), así que suma menos diversidad de la que sugiere el tamaño.
+- Datos sintéticos generados por plantillas: vocabulario reducido y métricas optimistas. La ampliación a 10.728 mensajes es combinatoria (mismas ideas con otras palabras), así que suma menos diversidad de la que sugiere el tamaño.
 - La clase *Otro* (saludos, agradecimientos, fuera de dominio) es la más débil: el bot tiende a tratarla como queja.
 - El test externo lo redactó el mismo equipo que diseñó las plantillas.
 - Glosario wayuunaiki pequeño y sin validar; faltan términos clave (*hospital, cita, vacuna, salud*).

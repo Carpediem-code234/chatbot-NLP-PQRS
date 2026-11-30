@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-11-30T18:07",
+ "n": 87,
+ "tau": 0.65,
+ "segundos_traduccion": 117,
+ "detectado_como_wayuu": 0.92,
+ "espanol_original": {
+  "exactitud": 0.92,
+  "decide_sin_menu": 0.92,
+  "exactitud_al_decidir": 0.962
+ },
+ "wayuu_con_glosario": {
+  "exactitud": 0.379,
+  "decide_sin_menu": 0.379,
+  "exactitud_al_decidir": 0.545
+ },
+ "wayuu_con_traductor": {
+  "exactitud": 0.69,
+  "decide_sin_menu": 0.701,
+  "exactitud_al_decidir": 0.77
+ }
+}
