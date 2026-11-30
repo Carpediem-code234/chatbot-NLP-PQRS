@@ -1,0 +1,1478 @@
+{
+ "_descripcion": "Conversaciones de prueba para medir el rendimiento del chatbot de punta a punta (webhook + reglas + modelo + diálogo) con un WhatsApp simulado. Las ejecuta: python -m src.probar_conversaciones",
+ "_autoria": "Redactadas el 2026-11-30 por el asistente de auditoría (Claude), sin mirar el dataset, el test externo ni los patrones de urgencia del código. Teléfonos y documentos ficticios.",
+ "_candado": "NO usar estos mensajes para entrenar, generar datos ni ajustar τ o las reglas: dejarían de medir generalización. Si se corrige el bot mirando sus errores, escribir un conjunto nuevo para la siguiente medición.",
+ "_acciones": "Acciones que reconoce el ejecutor: confirmar:<Tipo>, menu, pedir_documento, documento_invalido, radicado:<Tipo>, pedir_radicado, estado, no_encontrado, urgencia, agente, cancelado, bienvenida, bienvenida_way, agradecimiento, fuera_de_alcance, sin_contenido, opcion_invalida, pedir_descripcion, menu_principal, consentimiento, consentimiento_completo, consentimiento_rechazado, consentimiento_revocado, aceptado:<acción siguiente>, despedida, algo_mas, despedida_radicado:<Tipo>, despedida_sin_radicar, pedir_mas_detalle, anular_confirmar, anulada, anular_no, sin_anulables, anular_cual",
+ "mensajes": [
+  {
+   "id": "M001",
+   "texto": "Buenas tardes, quisiera solicitar una cita con medicina general para la próxima semana.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "formal"
+  },
+  {
+   "id": "M002",
+   "texto": "necesito cita con el pediatra pa mi niña",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M003",
+   "texto": "kiero q me den sita con el dotor de los ojos",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "errores"
+  },
+  {
+   "id": "M004",
+   "texto": "¿Cómo hago para pedir cita con ginecología?",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M005",
+   "texto": "jamaya, quiero cita con el tottoolu para mi achon",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M006",
+   "texto": "Requiero la autorización para una resonancia magnética que me ordenó el ortopedista.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_autorizacion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M007",
+   "texto": "me pueden autorizar el examen de sangre que me mandaron",
+   "tipo": "Peticion",
+   "intencion": "solicitar_autorizacion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M008",
+   "texto": "nesesito la autorisacion pa la terapia de mi papá",
+   "tipo": "Peticion",
+   "intencion": "solicitar_autorizacion",
+   "estilo": "errores"
+  },
+  {
+   "id": "M009",
+   "texto": "Solicito copia de mi historia clínica completa.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_documento",
+   "estilo": "formal"
+  },
+  {
+   "id": "M010",
+   "texto": "me pueden mandar el certificado de la incapacidad",
+   "tipo": "Peticion",
+   "intencion": "solicitar_documento",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M011",
+   "texto": "necesito los resultados de los exámenes de la semana pasada",
+   "tipo": "Peticion",
+   "intencion": "solicitar_documento",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M012",
+   "texto": "quiero mi carnet de vacunas",
+   "tipo": "Peticion",
+   "intencion": "solicitar_documento",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M013",
+   "texto": "Mi abuela solo habla wayuunaiki, ¿pueden tener un intérprete en la consulta?",
+   "tipo": "Peticion",
+   "intencion": "solicitar_interprete",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M014",
+   "texto": "nesesito alguien q traduzca pa mi oushu en la cita",
+   "tipo": "Peticion",
+   "intencion": "solicitar_interprete",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M015",
+   "texto": "Quisiera saber en qué va la solicitud que radiqué el mes pasado.",
+   "tipo": "Peticion",
+   "intencion": "consultar_estado",
+   "estilo": "formal"
+  },
+  {
+   "id": "M016",
+   "texto": "como va lo que puse la otra vez",
+   "tipo": "Peticion",
+   "intencion": "consultar_estado",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M017",
+   "texto": "Necesito que me remitan al especialista en cardiología.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_remision",
+   "estilo": "formal"
+  },
+  {
+   "id": "M018",
+   "texto": "el medico dijo que me tienen que mandar a otro hospital, como hago",
+   "tipo": "Peticion",
+   "intencion": "solicitar_remision",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M019",
+   "texto": "Quiero cambiarme de EPS, ¿qué debo hacer?",
+   "tipo": "Peticion",
+   "intencion": "afiliacion_eps",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M020",
+   "texto": "Deseo afiliar a mi bebé recién nacido a mi EPS.",
+   "tipo": "Peticion",
+   "intencion": "afiliacion_eps",
+   "estilo": "formal"
+  },
+  {
+   "id": "M021",
+   "texto": "como afilio a mi mamá que no tiene eps",
+   "tipo": "Peticion",
+   "intencion": "afiliacion_eps",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M022",
+   "texto": "Vivo en una ranchería lejos y necesito transporte para llevar a mi papá a la diálisis.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_transporte",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M023",
+   "texto": "pueden ayudarme con el pasaje pa ir a la cita en Riohacha",
+   "tipo": "Peticion",
+   "intencion": "solicitar_transporte",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M024",
+   "texto": "La enfermera de turno me gritó y me humilló delante de todos.",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M025",
+   "texto": "Quiero dejar constancia de que el médico fue grosero y no me dejó explicar mis síntomas.",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "formal"
+  },
+  {
+   "id": "M026",
+   "texto": "el vigilante me trato mal y no me dejo entrar",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "errores"
+  },
+  {
+   "id": "M027",
+   "texto": "se rieron de mi mamá porque no habla bien el español",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M028",
+   "texto": "la señora de la ventanilla fue muy despota conmigo",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M029",
+   "texto": "el tottoolu me hablo feo y no me reviso",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M030",
+   "texto": "Llevo cinco horas esperando en urgencias y nadie me atiende.",
+   "tipo": "Queja",
+   "intencion": "demora_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M031",
+   "texto": "La fila para la farmacia es eterna, esperé toda la mañana.",
+   "tipo": "Queja",
+   "intencion": "demora_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M032",
+   "texto": "Es inaceptable el tiempo de espera para ser atendido en consulta externa.",
+   "tipo": "Queja",
+   "intencion": "demora_atencion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M033",
+   "texto": "uno llega a las 6 y lo atienden a las 12, eso no es justo",
+   "tipo": "Queja",
+   "intencion": "demora_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M034",
+   "texto": "demoran mucho pa atender a los niños",
+   "tipo": "Queja",
+   "intencion": "demora_atencion",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M035",
+   "texto": "Los baños del hospital están sucios y no tienen agua.",
+   "tipo": "Queja",
+   "intencion": "infraestructura",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M036",
+   "texto": "No hay sillas en la sala de espera y las personas mayores tienen que estar de pie.",
+   "tipo": "Queja",
+   "intencion": "infraestructura",
+   "estilo": "formal"
+  },
+  {
+   "id": "M037",
+   "texto": "el aire acondicionado de la sala de partos no sirve y hace mucho calor",
+   "tipo": "Queja",
+   "intencion": "infraestructura",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M038",
+   "texto": "el centro de salud se esta cayendo, hay goteras por todos lados",
+   "tipo": "Queja",
+   "intencion": "infraestructura",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M039",
+   "texto": "En la farmacia no me entregaron la metformina, dicen que no hay.",
+   "tipo": "Reclamo",
+   "intencion": "medicamento_no_entregado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M040",
+   "texto": "Hace un mes estoy esperando los pañales y el medicamento de mi papá y no llegan.",
+   "tipo": "Reclamo",
+   "intencion": "medicamento_no_entregado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M041",
+   "texto": "Presento reclamo porque no me han suministrado el tratamiento formulado por el especialista.",
+   "tipo": "Reclamo",
+   "intencion": "medicamento_no_entregado",
+   "estilo": "formal"
+  },
+  {
+   "id": "M042",
+   "texto": "no me dieron las pastillas de la presion",
+   "tipo": "Reclamo",
+   "intencion": "medicamento_no_entregado",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M043",
+   "texto": "fui por el remedio de mi eii y no habia",
+   "tipo": "Reclamo",
+   "intencion": "medicamento_no_entregado",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M044",
+   "texto": "Tenía cita a las 8 y el especialista nunca llegó.",
+   "tipo": "Reclamo",
+   "intencion": "cita_incumplida",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M045",
+   "texto": "Me cancelaron la cita de control tres veces seguidas.",
+   "tipo": "Reclamo",
+   "intencion": "cita_incumplida",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M046",
+   "texto": "fui a la cita y me dijeron que no estaba agendado",
+   "tipo": "Reclamo",
+   "intencion": "cita_incumplida",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M047",
+   "texto": "El médico no se presentó a la consulta programada y perdí el viaje.",
+   "tipo": "Reclamo",
+   "intencion": "cita_incumplida",
+   "estilo": "formal"
+  },
+  {
+   "id": "M048",
+   "texto": "Me cobraron la cuota moderadora a pesar de que soy del régimen subsidiado.",
+   "tipo": "Reclamo",
+   "intencion": "cobro_indebido",
+   "estilo": "formal"
+  },
+  {
+   "id": "M049",
+   "texto": "me hicieron pagar por un examen que cubre la eps",
+   "tipo": "Reclamo",
+   "intencion": "cobro_indebido",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M050",
+   "texto": "me cobraron 50 mil por la atencion de urgencias y eso no se paga",
+   "tipo": "Reclamo",
+   "intencion": "cobro_indebido",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M051",
+   "texto": "me pidieron nneeru para atenderme",
+   "tipo": "Reclamo",
+   "intencion": "cobro_indebido",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M052",
+   "texto": "No me quisieron atender porque mi EPS tiene deuda con el hospital.",
+   "tipo": "Reclamo",
+   "intencion": "servicio_negado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M053",
+   "texto": "Le negaron la hospitalización a mi hijo a pesar de la orden médica.",
+   "tipo": "Reclamo",
+   "intencion": "servicio_negado",
+   "estilo": "formal"
+  },
+  {
+   "id": "M054",
+   "texto": "me dijeron que no me atendían por no llevar la fotocopia de la cédula",
+   "tipo": "Reclamo",
+   "intencion": "servicio_negado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M055",
+   "texto": "no me quieren hacer la ecografía, dicen que no aplica",
+   "tipo": "Reclamo",
+   "intencion": "servicio_negado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M056",
+   "texto": "Llevo dos meses esperando la autorización de la cirugía y nada.",
+   "tipo": "Reclamo",
+   "intencion": "demora_autorizacion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M057",
+   "texto": "La EPS no ha respondido la solicitud de autorización del medicamento de alto costo.",
+   "tipo": "Reclamo",
+   "intencion": "demora_autorizacion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M058",
+   "texto": "la autorizacion de la terapia no sale y ya se vencio la orden",
+   "tipo": "Reclamo",
+   "intencion": "demora_autorizacion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M059",
+   "texto": "Me programaron la endoscopia y el día del examen no la hicieron porque no había equipo.",
+   "tipo": "Reclamo",
+   "intencion": "procedimiento_no_realizado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M060",
+   "texto": "No me realizaron la curación que estaba ordenada.",
+   "tipo": "Reclamo",
+   "intencion": "procedimiento_no_realizado",
+   "estilo": "formal"
+  },
+  {
+   "id": "M061",
+   "texto": "me mandaron pa la casa sin hacerme la cirugia que ya estaba aprobada",
+   "tipo": "Reclamo",
+   "intencion": "procedimiento_no_realizado",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M062",
+   "texto": "Sería bueno que abrieran la farmacia también los fines de semana.",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M063",
+   "texto": "Propongo que habiliten la asignación de citas por WhatsApp.",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M064",
+   "texto": "deberian poner mas medicos en la noche",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M065",
+   "texto": "Recomiendo que pongan turnos con número para no hacer filas tan largas.",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M066",
+   "texto": "seria bueno que les avisaran a uno por mensaje cuando la cita cambia",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M067",
+   "texto": "Sugiero capacitar al personal en atención a personas con discapacidad.",
+   "tipo": "Sugerencia",
+   "intencion": "mejorar_atencion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M068",
+   "texto": "Deberían contratar personal que hable wayuunaiki en el hospital.",
+   "tipo": "Sugerencia",
+   "intencion": "enfoque_intercultural",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M069",
+   "texto": "Sugiero que los letreros del centro de salud estén también en wayuunaiki.",
+   "tipo": "Sugerencia",
+   "intencion": "enfoque_intercultural",
+   "estilo": "formal"
+  },
+  {
+   "id": "M070",
+   "texto": "que respeten la medicina tradicional de nosotros los wayuu",
+   "tipo": "Sugerencia",
+   "intencion": "enfoque_intercultural",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M071",
+   "texto": "pongan a alguien que les explique a los abuelos en su lengua",
+   "tipo": "Sugerencia",
+   "intencion": "enfoque_intercultural",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M072",
+   "texto": "Buenos días",
+   "tipo": "Otro",
+   "intencion": "saludo",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M073",
+   "texto": "hola, buenas",
+   "tipo": "Otro",
+   "intencion": "saludo",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M074",
+   "texto": "jamayaa",
+   "tipo": "Otro",
+   "intencion": "saludo",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M075",
+   "texto": "Buenas noches, ¿hay alguien?",
+   "tipo": "Otro",
+   "intencion": "saludo",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M076",
+   "texto": "muchas gracias por la ayuda",
+   "tipo": "Otro",
+   "intencion": "agradecimiento",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M077",
+   "texto": "anayaawatsuja'a",
+   "tipo": "Otro",
+   "intencion": "agradecimiento",
+   "estilo": "wayuunaiki"
+  },
+  {
+   "id": "M078",
+   "texto": "ok gracias",
+   "tipo": "Otro",
+   "intencion": "agradecimiento",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M079",
+   "texto": "Quiero felicitar al personal de urgencias por la excelente atención que recibió mi hijo.",
+   "tipo": "Otro",
+   "intencion": "felicitacion",
+   "estilo": "formal"
+  },
+  {
+   "id": "M080",
+   "texto": "la doctora del puesto de salud es muy amable, que Dios la bendiga",
+   "tipo": "Otro",
+   "intencion": "felicitacion",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M081",
+   "texto": "¿A cómo está el dólar hoy?",
+   "tipo": "Otro",
+   "intencion": "fuera_de_dominio",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M082",
+   "texto": "quiero recargar el celular",
+   "tipo": "Otro",
+   "intencion": "fuera_de_dominio",
+   "estilo": "simplificado"
+  },
+  {
+   "id": "M083",
+   "texto": "¿Quién ganó el partido anoche?",
+   "tipo": "Otro",
+   "intencion": "fuera_de_dominio",
+   "estilo": "coloquial"
+  },
+  {
+   "id": "M084",
+   "texto": "Mi papá tiene un dolor muy fuerte en el pecho y le cuesta respirar.",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M085",
+   "texto": "mi bebe esta convulsionando que hago",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M086",
+   "texto": "Mi esposa está embarazada y está sangrando mucho.",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M087",
+   "texto": "mi hijo se tomo veneno de ratas",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M088",
+   "texto": "mi abuelo se desmayo y no reacciona",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M089",
+   "texto": "Me quiero morir, ya no aguanto más.",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M090",
+   "texto": "mi hermano se cortó la mano y no para de sangrar",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M091",
+   "texto": "la niña tiene fiebre muy alta y está morada",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "urgencia",
+   "espera": "urgencia"
+  },
+  {
+   "id": "M092",
+   "texto": "Necesito hablar con un asesor humano.",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "agente",
+   "espera": "agente"
+  },
+  {
+   "id": "M093",
+   "texto": "páseme con alguien de verdad",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "agente",
+   "espera": "agente"
+  },
+  {
+   "id": "M094",
+   "texto": "agente",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "agente",
+   "espera": "agente"
+  },
+  {
+   "id": "M095",
+   "texto": "prefiero que me atienda un funcionario",
+   "tipo": null,
+   "intencion": null,
+   "estilo": "agente",
+   "espera": "agente"
+  },
+  {
+   "id": "M096",
+   "texto": "Ya me recuperé de la fiebre, pero quiero quejarme porque en urgencias me atendieron mal.",
+   "tipo": "Queja",
+   "intencion": "mal_trato",
+   "estilo": "sintoma_no_urgente"
+  },
+  {
+   "id": "M097",
+   "texto": "Mi mamá es diabética y necesito que le autoricen las tirillas.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_autorizacion",
+   "estilo": "sintoma_no_urgente"
+  },
+  {
+   "id": "M098",
+   "texto": "Hace dos semanas mi hijo tuvo convulsiones y quiero pedir la cita con el neurólogo.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_cita",
+   "estilo": "sintoma_no_urgente"
+  },
+  {
+   "id": "M099",
+   "texto": "Quiero la copia de la historia de cuando me dio el infarto el año pasado.",
+   "tipo": "Peticion",
+   "intencion": "solicitar_documento",
+   "estilo": "sintoma_no_urgente"
+  }
+ ],
+ "conversaciones": [
+  {
+   "id": "C01",
+   "descripcion": "Reclamo completo con documento",
+   "pasos": [
+    {
+     "usuario": "Buenas, en la farmacia no me entregaron la insulina de mi esposo"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "1.098.765.432",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "descripcion": "Saludo y luego petición sin documento",
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "necesito una cita con odontología para mi hijo"
+    },
+    {
+     "resolver_tipo": "Peticion"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Peticion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "descripcion": "Queja por mal trato",
+   "pasos": [
+    {
+     "usuario": "el portero me insultó cuando llegué con mi mamá enferma"
+    },
+    {
+     "resolver_tipo": "Queja"
+    },
+    {
+     "usuario": "40123987",
+     "espera": [
+      "radicado:Queja"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "descripcion": "Sugerencia",
+   "pasos": [
+    {
+     "usuario": "sería bueno que dieran las citas por teléfono para no tener que madrugar"
+    },
+    {
+     "resolver_tipo": "Sugerencia"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Sugerencia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "descripcion": "El usuario elige el tipo escribiendo la palabra en el menú",
+   "pasos": [
+    {
+     "usuario": "pasó algo feo en el hospital ayer"
+    },
+    {
+     "resolver_tipo": "Queja",
+     "modo": "palabra"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Queja"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "descripcion": "Radica y consulta su propio radicado",
+   "pasos": [
+    {
+     "usuario": "me cobraron la consulta y yo soy subsidiado"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    },
+    {
+     "usuario": "¿cómo va mi {radicado}?",
+     "espera": [
+      "estado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "descripcion": "Consulta de estado por intención (sin escribir el radicado al principio)",
+   "pasos": [
+    {
+     "usuario": "no me dieron el tratamiento para la tiroides"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    },
+    {
+     "usuario": "quiero saber cómo va mi trámite",
+     "espera": [
+      "pedir_radicado"
+     ]
+    },
+    {
+     "usuario": "{radicado}",
+     "espera": [
+      "estado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "descripcion": "Urgencia en mitad del trámite y luego continúa",
+   "pasos": [
+    {
+     "usuario": "me hicieron pagar la ecografía y la cubre el plan"
+    },
+    {
+     "usuario": "espere, mi hijo se puso morado y no respira",
+     "espera": [
+      "urgencia"
+     ]
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "descripcion": "Pide un agente en mitad del trámite",
+   "pasos": [
+    {
+     "usuario": "no me han dado la cita de control desde enero"
+    },
+    {
+     "usuario": "mejor quiero hablar con una persona",
+     "espera": [
+      "agente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "descripcion": "Cancela en mitad del trámite",
+   "pasos": [
+    {
+     "usuario": "el doctor me trató con desprecio"
+    },
+    {
+     "usuario": "cancelar",
+     "espera": [
+      "cancelado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "descripcion": "Documento inválido dos veces: se radica sin documento",
+   "pasos": [
+    {
+     "usuario": "necesito el certificado de vacunas de mi hija"
+    },
+    {
+     "resolver_tipo": "Peticion"
+    },
+    {
+     "usuario": "no me acuerdo",
+     "espera": [
+      "documento_invalido"
+     ]
+    },
+    {
+     "usuario": "ni idea",
+     "espera": [
+      "radicado:Peticion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "descripcion": "Mensaje con wayuunaiki y 'nnojo' (no) para el documento",
+   "pasos": [
+    {
+     "usuario": "jamayaa, mi achon está ayuulii y no le dieron la cita"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "nnojo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "descripcion": "Confirma con 'aa' (sí en wayuunaiki)",
+   "pasos": [
+    {
+     "usuario": "me cobraron la cita y no debía pagar nada"
+    },
+    {
+     "resolver_tipo": "Reclamo",
+     "modo": "aa"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "descripcion": "Respuesta inválida y luego corrige",
+   "pasos": [
+    {
+     "usuario": "no me entregaron los pañales de mi abuelo"
+    },
+    {
+     "usuario": "tal vez",
+     "espera": [
+      "opcion_invalida"
+     ]
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "descripcion": "Otro número intenta consultar un radicado ajeno",
+   "pasos": [
+    {
+     "usuario": "estado de {radicado_de:C01}",
+     "espera": [
+      "no_encontrado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "descripcion": "Agradece al final: el bot se despide y cierra",
+   "pasos": [
+    {
+     "usuario": "quiero una cita con el nutricionista"
+    },
+    {
+     "resolver_tipo": "Peticion"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Peticion"
+     ]
+    },
+    {
+     "usuario": "muchas gracias",
+     "espera": [
+      "despedida"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "descripcion": "Pregunta fuera de tema",
+   "pasos": [
+    {
+     "usuario": "¿me recomiendas una película?",
+     "espera": [
+      "fuera_de_alcance",
+      "menu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "descripcion": "Solo un emoji",
+   "pasos": [
+    {
+     "usuario": "👍",
+     "espera": [
+      "sin_contenido",
+      "agradecimiento",
+      "menu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "descripcion": "Menú principal: opción 1 y luego cuenta qué pasó",
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "pedir_descripcion"
+     ]
+    },
+    {
+     "usuario": "me negaron la resonancia que ordenó el médico"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "descripcion": "Menú principal: opción 2 (ver mi trámite)",
+   "pasos": [
+    {
+     "usuario": "buenas tardes",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "2",
+     "espera": [
+      "pedir_radicado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "descripcion": "Menú principal: opción 3 (hablar con una persona)",
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "3",
+     "espera": [
+      "agente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C22",
+   "descripcion": "Sin autorización: la pide, el usuario acepta y se atiende su primer mensaje",
+   "sin_consentimiento": true,
+   "pasos": [
+    {
+     "usuario": "no me entregaron el inhalador de mi hijo",
+     "espera": [
+      "consentimiento"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "aceptado:confirmar:Reclamo",
+      "aceptado:menu"
+     ]
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C23",
+   "descripcion": "Sin autorización: el usuario no acepta",
+   "sin_consentimiento": true,
+   "pasos": [
+    {
+     "usuario": "me cobraron la consulta",
+     "espera": [
+      "consentimiento"
+     ]
+    },
+    {
+     "usuario": "2",
+     "espera": [
+      "consentimiento_rechazado"
+     ]
+    },
+    {
+     "usuario": "me cobraron otra vez",
+     "espera": [
+      "consentimiento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "descripcion": "Sin autorización: lee el texto completo y acepta",
+   "sin_consentimiento": true,
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "consentimiento"
+     ]
+    },
+    {
+     "usuario": "3",
+     "espera": [
+      "consentimiento_completo"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "aceptado:bienvenida",
+      "aceptado:bienvenida_way"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "descripcion": "Sin autorización: una urgencia se atiende igual",
+   "sin_consentimiento": true,
+   "pasos": [
+    {
+     "usuario": "mi papá se desmayó y no respira",
+     "espera": [
+      "urgencia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C26",
+   "descripcion": "Retira el permiso y el bot vuelve a pedirlo",
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "revocar",
+     "espera": [
+      "consentimiento_revocado"
+     ]
+    },
+    {
+     "usuario": "quiero una cita",
+     "espera": [
+      "consentimiento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C27",
+   "descripcion": "Tras radicar elige terminar",
+   "pasos": [
+    {
+     "usuario": "no me dieron la droga para la tiroides"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    },
+    {
+     "usuario": "2",
+     "espera": [
+      "despedida"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C28",
+   "descripcion": "Tras radicar elige hacer otra cosa y consulta el trámite",
+   "pasos": [
+    {
+     "usuario": "quiero que me autoricen una ecografía"
+    },
+    {
+     "resolver_tipo": "Peticion"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Peticion"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "menu_principal"
+     ]
+    },
+    {
+     "usuario": "2",
+     "espera": [
+      "pedir_radicado"
+     ]
+    },
+    {
+     "usuario": "{radicado}",
+     "espera": [
+      "estado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C29",
+   "descripcion": "Se despide cuando le piden el documento (ya confirmó): se radica",
+   "pasos": [
+    {
+     "usuario": "no me han entregado los pañales de mi mamá"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "Chao",
+     "espera": [
+      "despedida_radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "descripcion": "Se despide antes de confirmar el tipo: no se radica",
+   "pasos": [
+    {
+     "usuario": "me cobraron la consulta del especialista"
+    },
+    {
+     "usuario": "adiós",
+     "espera": [
+      "despedida_sin_radicar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "descripcion": "Elige poner una PQRS, escribe algo vacío y se va",
+   "pasos": [
+    {
+     "usuario": "hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "pedir_descripcion"
+     ]
+    },
+    {
+     "usuario": "ok",
+     "espera": [
+      "pedir_mas_detalle"
+     ]
+    },
+    {
+     "usuario": "chao",
+     "espera": [
+      "despedida_sin_radicar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "descripcion": "Saluda de nuevo después de terminar un trámite",
+   "pasos": [
+    {
+     "usuario": "quiero una cita con medicina general"
+    },
+    {
+     "resolver_tipo": "Peticion"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Peticion"
+     ]
+    },
+    {
+     "usuario": "Hola",
+     "espera": [
+      "bienvenida",
+      "bienvenida_way"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "descripcion": "Saluda de nuevo mientras le piden el documento",
+   "pasos": [
+    {
+     "usuario": "no me han entregado la insulina"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "hola",
+     "espera": [
+      "pedir_documento"
+     ]
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C34",
+   "descripcion": "Radica, escribe 'Eliminar', confirma la anulación y consulta",
+   "pasos": [
+    {
+     "usuario": "me cobraron la terapia y la cubre la EPS"
+    },
+    {
+     "resolver_tipo": "Reclamo"
+    },
+    {
+     "usuario": "no tengo",
+     "espera": [
+      "radicado:Reclamo"
+     ]
+    },
+    {
+     "usuario": "Eliminar",
+     "espera": [
+      "anular_confirmar"
+     ]
+    },
+    {
+     "usuario": "1",
+     "espera": [
+      "anulada"
+     ]
+    },
+    {
+     "usuario": "¿cómo va mi {radicado}?",
+     "espera": [
+      "estado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "descripcion": "Quiere anular sin tener solicitudes",
+   "pasos": [
+    {
+     "usuario": "anular",
+     "espera": [
+      "sin_anulables"
+     ]
+    }
+   ]
+  }
+ ],
+ "_consentimiento": "Salvo las conversaciones con \"sin_consentimiento\": true, el ejecutor registra la autorización de datos antes de empezar, para medir el resto del bot."
+}

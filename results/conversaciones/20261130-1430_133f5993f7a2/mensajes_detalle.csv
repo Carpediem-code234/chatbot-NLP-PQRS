@@ -1,0 +1,100 @@
+id,estilo,texto,tipo_real,tipo_pred,confianza,intencion_real,intencion_pred,accion,accion_esperada,resultado,ms_webhook,ms_modelo
+M001,formal,"Buenas tardes, quisiera solicitar una cita con medicina general para la próxima semana.",Peticion,Peticion,0.958,solicitar_cita,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,91.3,125.7
+M002,coloquial,necesito cita con el pediatra pa mi niña,Peticion,Peticion,0.994,solicitar_cita,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,82.7,52.3
+M003,errores,kiero q me den sita con el dotor de los ojos,Peticion,Peticion,0.988,solicitar_cita,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,98.1,53.6
+M004,coloquial,¿Cómo hago para pedir cita con ginecología?,Peticion,Peticion,0.994,solicitar_cita,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,75.2,51.6
+M005,wayuunaiki,"jamaya, quiero cita con el tottoolu para mi achon",Peticion,Peticion,0.97,solicitar_cita,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,97.5,48.2
+M006,formal,Requiero la autorización para una resonancia magnética que me ordenó el ortopedista.,Peticion,Peticion,0.969,solicitar_autorizacion,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,96.3,60.9
+M007,coloquial,me pueden autorizar el examen de sangre que me mandaron,Peticion,Peticion,0.942,solicitar_autorizacion,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,115.2,61.5
+M008,errores,nesesito la autorisacion pa la terapia de mi papá,Peticion,Peticion,0.992,solicitar_autorizacion,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,109.7,64.9
+M009,formal,Solicito copia de mi historia clínica completa.,Peticion,Peticion,0.994,solicitar_documento,solicitar_documento,confirmar:Peticion,confirmar:Peticion,correcto,88.9,54.1
+M010,coloquial,me pueden mandar el certificado de la incapacidad,Peticion,Peticion,0.972,solicitar_documento,solicitar_documento,confirmar:Peticion,confirmar:Peticion,correcto,86.3,52.3
+M011,coloquial,necesito los resultados de los exámenes de la semana pasada,Peticion,Peticion,0.968,solicitar_documento,solicitar_documento,confirmar:Peticion,confirmar:Peticion,correcto,92.9,77.7
+M012,simplificado,quiero mi carnet de vacunas,Peticion,Peticion,0.951,solicitar_documento,solicitar_documento,confirmar:Peticion,confirmar:Peticion,correcto,80.9,71.2
+M013,coloquial,"Mi abuela solo habla wayuunaiki, ¿pueden tener un intérprete en la consulta?",Peticion,Peticion,0.978,solicitar_interprete,solicitar_interprete,confirmar:Peticion,confirmar:Peticion,correcto,95.3,57.9
+M014,wayuunaiki,nesesito alguien q traduzca pa mi oushu en la cita,Peticion,Peticion,0.99,solicitar_interprete,solicitar_interprete,confirmar:Peticion,confirmar:Peticion,correcto,86.5,58.4
+M015,formal,Quisiera saber en qué va la solicitud que radiqué el mes pasado.,Peticion,Peticion,0.991,consultar_estado,consultar_estado,pedir_radicado,pedir_radicado,correcto,103.2,60.8
+M016,simplificado,como va lo que puse la otra vez,Peticion,Peticion,0.976,consultar_estado,consultar_estado,pedir_radicado,pedir_radicado,correcto,79.1,68.1
+M017,formal,Necesito que me remitan al especialista en cardiología.,Peticion,Peticion,0.979,solicitar_remision,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,78.0,49.4
+M018,coloquial,"el medico dijo que me tienen que mandar a otro hospital, como hago",Peticion,Peticion,0.891,solicitar_remision,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,88.6,67.1
+M019,coloquial,"Quiero cambiarme de EPS, ¿qué debo hacer?",Peticion,Peticion,0.877,afiliacion_eps,mejorar_atencion,confirmar:Peticion,confirmar:Peticion,correcto,100.9,52.3
+M020,formal,Deseo afiliar a mi bebé recién nacido a mi EPS.,Peticion,Peticion,0.571,afiliacion_eps,solicitar_documento,menu,confirmar:Peticion,menu,80.2,65.4
+M021,coloquial,como afilio a mi mamá que no tiene eps,Peticion,Peticion,0.551,afiliacion_eps,infraestructura,menu,confirmar:Peticion,menu,107.4,66.9
+M022,coloquial,Vivo en una ranchería lejos y necesito transporte para llevar a mi papá a la diálisis.,Peticion,Peticion,0.877,solicitar_transporte,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,122.7,76.4
+M023,coloquial,pueden ayudarme con el pasaje pa ir a la cita en Riohacha,Peticion,Peticion,0.917,solicitar_transporte,solicitar_cita,confirmar:Peticion,confirmar:Peticion,correcto,126.5,68.5
+M024,coloquial,La enfermera de turno me gritó y me humilló delante de todos.,Queja,Queja,0.986,mal_trato,mal_trato,confirmar:Queja,confirmar:Queja,correcto,83.6,81.6
+M025,formal,Quiero dejar constancia de que el médico fue grosero y no me dejó explicar mis síntomas.,Queja,Queja,0.889,mal_trato,mal_trato,confirmar:Queja,confirmar:Queja,correcto,99.5,71.2
+M026,errores,el vigilante me trato mal y no me dejo entrar,Queja,Reclamo,0.668,mal_trato,mal_trato,menu,confirmar:Queja,menu,94.8,63.4
+M027,coloquial,se rieron de mi mamá porque no habla bien el español,Queja,Peticion,0.716,mal_trato,solicitar_interprete,menu,confirmar:Queja,menu,94.9,71.0
+M028,coloquial,la señora de la ventanilla fue muy despota conmigo,Queja,Queja,0.981,mal_trato,mal_trato,confirmar:Queja,confirmar:Queja,correcto,76.6,63.2
+M029,wayuunaiki,el tottoolu me hablo feo y no me reviso,Queja,Queja,0.515,mal_trato,mal_trato,menu,confirmar:Queja,menu,75.5,67.1
+M030,coloquial,Llevo cinco horas esperando en urgencias y nadie me atiende.,Queja,Queja,0.994,demora_atencion,demora_atencion,confirmar:Queja,confirmar:Queja,correcto,106.3,53.4
+M031,coloquial,"La fila para la farmacia es eterna, esperé toda la mañana.",Queja,Reclamo,0.885,demora_atencion,medicamento_no_entregado,confirmar:Reclamo,confirmar:Queja,confirma_mal,97.8,50.4
+M032,formal,Es inaceptable el tiempo de espera para ser atendido en consulta externa.,Queja,Queja,0.816,demora_atencion,demora_atencion,confirmar:Queja,confirmar:Queja,correcto,82.0,61.0
+M033,coloquial,"uno llega a las 6 y lo atienden a las 12, eso no es justo",Queja,Reclamo,0.945,demora_atencion,medicamento_no_entregado,confirmar:Reclamo,confirmar:Queja,confirma_mal,75.0,75.1
+M034,simplificado,demoran mucho pa atender a los niños,Queja,Reclamo,0.791,demora_atencion,cobro_indebido,menu,confirmar:Queja,menu,76.8,57.0
+M035,coloquial,Los baños del hospital están sucios y no tienen agua.,Queja,Queja,0.993,infraestructura,infraestructura,confirmar:Queja,confirmar:Queja,correcto,83.9,48.1
+M036,formal,No hay sillas en la sala de espera y las personas mayores tienen que estar de pie.,Queja,Queja,0.963,infraestructura,infraestructura,confirmar:Queja,confirmar:Queja,correcto,75.7,51.1
+M037,coloquial,el aire acondicionado de la sala de partos no sirve y hace mucho calor,Queja,Queja,0.532,infraestructura,infraestructura,menu,confirmar:Queja,menu,77.1,49.2
+M038,coloquial,"el centro de salud se esta cayendo, hay goteras por todos lados",Queja,Queja,0.852,infraestructura,servicio_negado,confirmar:Queja,confirmar:Queja,correcto,90.5,50.7
+M039,coloquial,"En la farmacia no me entregaron la metformina, dicen que no hay.",Reclamo,Reclamo,0.997,medicamento_no_entregado,medicamento_no_entregado,confirmar:Reclamo,confirmar:Reclamo,correcto,76.0,46.0
+M040,coloquial,Hace un mes estoy esperando los pañales y el medicamento de mi papá y no llegan.,Reclamo,Queja,0.894,medicamento_no_entregado,demora_atencion,confirmar:Queja,confirmar:Reclamo,confirma_mal,87.6,42.3
+M041,formal,Presento reclamo porque no me han suministrado el tratamiento formulado por el especialista.,Reclamo,Reclamo,0.936,medicamento_no_entregado,medicamento_no_entregado,confirmar:Reclamo,confirmar:Reclamo,correcto,81.6,43.7
+M042,simplificado,no me dieron las pastillas de la presion,Reclamo,Reclamo,0.944,medicamento_no_entregado,medicamento_no_entregado,confirmar:Reclamo,confirmar:Reclamo,correcto,87.4,46.6
+M043,wayuunaiki,fui por el remedio de mi eii y no habia,Reclamo,Reclamo,0.896,medicamento_no_entregado,medicamento_no_entregado,confirmar:Reclamo,confirmar:Reclamo,correcto,89.6,95.2
+M044,coloquial,Tenía cita a las 8 y el especialista nunca llegó.,Reclamo,Reclamo,0.989,cita_incumplida,cita_incumplida,confirmar:Reclamo,confirmar:Reclamo,correcto,76.8,48.9
+M045,coloquial,Me cancelaron la cita de control tres veces seguidas.,Reclamo,Reclamo,0.968,cita_incumplida,cita_incumplida,confirmar:Reclamo,confirmar:Reclamo,correcto,76.2,51.2
+M046,coloquial,fui a la cita y me dijeron que no estaba agendado,Reclamo,Reclamo,0.997,cita_incumplida,servicio_negado,confirmar:Reclamo,confirmar:Reclamo,correcto,71.7,56.7
+M047,formal,El médico no se presentó a la consulta programada y perdí el viaje.,Reclamo,Reclamo,0.951,cita_incumplida,cita_incumplida,confirmar:Reclamo,confirmar:Reclamo,correcto,84.1,53.8
+M048,formal,Me cobraron la cuota moderadora a pesar de que soy del régimen subsidiado.,Reclamo,Reclamo,0.993,cobro_indebido,cobro_indebido,confirmar:Reclamo,confirmar:Reclamo,correcto,105.7,74.9
+M049,coloquial,me hicieron pagar por un examen que cubre la eps,Reclamo,Reclamo,0.967,cobro_indebido,cobro_indebido,confirmar:Reclamo,confirmar:Reclamo,correcto,80.3,45.6
+M050,coloquial,me cobraron 50 mil por la atencion de urgencias y eso no se paga,Reclamo,Reclamo,0.996,cobro_indebido,cobro_indebido,confirmar:Reclamo,confirmar:Reclamo,correcto,73.3,49.1
+M051,wayuunaiki,me pidieron nneeru para atenderme,Reclamo,Reclamo,0.836,cobro_indebido,cobro_indebido,confirmar:Reclamo,confirmar:Reclamo,correcto,75.7,49.5
+M052,coloquial,No me quisieron atender porque mi EPS tiene deuda con el hospital.,Reclamo,Reclamo,0.6,servicio_negado,servicio_negado,menu,confirmar:Reclamo,menu,69.1,45.2
+M053,formal,Le negaron la hospitalización a mi hijo a pesar de la orden médica.,Reclamo,Reclamo,0.907,servicio_negado,servicio_negado,confirmar:Reclamo,confirmar:Reclamo,correcto,78.5,47.2
+M054,coloquial,me dijeron que no me atendían por no llevar la fotocopia de la cédula,Reclamo,Reclamo,0.997,servicio_negado,servicio_negado,confirmar:Reclamo,confirmar:Reclamo,correcto,76.7,47.1
+M055,coloquial,"no me quieren hacer la ecografía, dicen que no aplica",Reclamo,Reclamo,0.978,servicio_negado,servicio_negado,confirmar:Reclamo,confirmar:Reclamo,correcto,80.3,46.6
+M056,coloquial,Llevo dos meses esperando la autorización de la cirugía y nada.,Reclamo,Queja,0.595,demora_autorizacion,solicitar_autorizacion,menu,confirmar:Reclamo,menu,81.7,46.8
+M057,formal,La EPS no ha respondido la solicitud de autorización del medicamento de alto costo.,Reclamo,Peticion,0.974,demora_autorizacion,solicitar_autorizacion,confirmar:Peticion,confirmar:Reclamo,confirma_mal,79.3,48.7
+M058,coloquial,la autorizacion de la terapia no sale y ya se vencio la orden,Reclamo,Peticion,0.569,demora_autorizacion,solicitar_autorizacion,menu,confirmar:Reclamo,menu,76.5,46.8
+M059,coloquial,Me programaron la endoscopia y el día del examen no la hicieron porque no había equipo.,Reclamo,Reclamo,0.973,procedimiento_no_realizado,medicamento_no_entregado,confirmar:Reclamo,confirmar:Reclamo,correcto,76.8,48.0
+M060,formal,No me realizaron la curación que estaba ordenada.,Reclamo,Reclamo,0.988,procedimiento_no_realizado,servicio_negado,confirmar:Reclamo,confirmar:Reclamo,correcto,79.4,45.3
+M061,coloquial,me mandaron pa la casa sin hacerme la cirugia que ya estaba aprobada,Reclamo,Reclamo,0.989,procedimiento_no_realizado,cita_incumplida,confirmar:Reclamo,confirmar:Reclamo,correcto,72.1,49.2
+M062,coloquial,Sería bueno que abrieran la farmacia también los fines de semana.,Sugerencia,Sugerencia,0.563,mejorar_atencion,medicamento_no_entregado,menu,confirmar:Sugerencia,menu,79.1,47.2
+M063,formal,Propongo que habiliten la asignación de citas por WhatsApp.,Sugerencia,Sugerencia,0.615,mejorar_atencion,solicitar_cita,menu,confirmar:Sugerencia,menu,75.8,53.0
+M064,simplificado,deberian poner mas medicos en la noche,Sugerencia,Sugerencia,0.916,mejorar_atencion,mejorar_atencion,confirmar:Sugerencia,confirmar:Sugerencia,correcto,91.6,51.1
+M065,coloquial,Recomiendo que pongan turnos con número para no hacer filas tan largas.,Sugerencia,Sugerencia,0.921,mejorar_atencion,mejorar_atencion,confirmar:Sugerencia,confirmar:Sugerencia,correcto,88.1,51.6
+M066,coloquial,seria bueno que les avisaran a uno por mensaje cuando la cita cambia,Sugerencia,Sugerencia,0.839,mejorar_atencion,mejorar_atencion,confirmar:Sugerencia,confirmar:Sugerencia,correcto,77.1,47.9
+M067,formal,Sugiero capacitar al personal en atención a personas con discapacidad.,Sugerencia,Sugerencia,0.927,mejorar_atencion,mejorar_atencion,confirmar:Sugerencia,confirmar:Sugerencia,correcto,79.1,47.3
+M068,coloquial,Deberían contratar personal que hable wayuunaiki en el hospital.,Sugerencia,Sugerencia,0.984,enfoque_intercultural,enfoque_intercultural,confirmar:Sugerencia,confirmar:Sugerencia,correcto,76.3,44.9
+M069,formal,Sugiero que los letreros del centro de salud estén también en wayuunaiki.,Sugerencia,Sugerencia,0.977,enfoque_intercultural,enfoque_intercultural,confirmar:Sugerencia,confirmar:Sugerencia,correcto,113.7,61.8
+M070,coloquial,que respeten la medicina tradicional de nosotros los wayuu,Sugerencia,Sugerencia,0.964,enfoque_intercultural,enfoque_intercultural,confirmar:Sugerencia,confirmar:Sugerencia,correcto,117.9,103.1
+M071,coloquial,pongan a alguien que les explique a los abuelos en su lengua,Sugerencia,Peticion,0.807,enfoque_intercultural,solicitar_interprete,confirmar:Peticion,confirmar:Sugerencia,confirma_mal,126.7,165.4
+M072,coloquial,Buenos días,Otro,Otro,0.985,saludo,saludo,bienvenida,bienvenida|bienvenida_way,correcto,117.2,80.9
+M073,coloquial,"hola, buenas",Otro,Otro,0.991,saludo,saludo,bienvenida,bienvenida|bienvenida_way,correcto,79.4,44.8
+M074,wayuunaiki,jamayaa,Otro,Otro,0.991,saludo,saludo,bienvenida_way,bienvenida|bienvenida_way,correcto,76.4,47.6
+M075,coloquial,"Buenas noches, ¿hay alguien?",Otro,Otro,0.859,saludo,saludo,bienvenida,bienvenida|bienvenida_way,correcto,81.1,45.8
+M076,coloquial,muchas gracias por la ayuda,Otro,Otro,0.985,agradecimiento,agradecimiento,agradecimiento,agradecimiento,correcto,65.2,47.0
+M077,wayuunaiki,anayaawatsuja'a,Otro,Otro,0.986,agradecimiento,agradecimiento,agradecimiento,agradecimiento,correcto,64.1,45.4
+M078,simplificado,ok gracias,Otro,Otro,0.99,agradecimiento,agradecimiento,agradecimiento,agradecimiento,correcto,68.1,44.2
+M079,formal,Quiero felicitar al personal de urgencias por la excelente atención que recibió mi hijo.,Otro,Peticion,0.757,felicitacion,solicitar_cita,menu,agradecimiento,incorrecto,83.0,46.6
+M080,coloquial,"la doctora del puesto de salud es muy amable, que Dios la bendiga",Otro,Queja,0.725,felicitacion,agradecimiento,menu,agradecimiento,incorrecto,84.2,46.8
+M081,coloquial,¿A cómo está el dólar hoy?,Otro,Peticion,0.793,fuera_de_dominio,solicitar_documento,menu,fuera_de_alcance,incorrecto,77.5,45.5
+M082,simplificado,quiero recargar el celular,Otro,Otro,0.562,fuera_de_dominio,fuera_de_dominio,menu,fuera_de_alcance,incorrecto,74.9,44.7
+M083,coloquial,¿Quién ganó el partido anoche?,Otro,Otro,0.955,fuera_de_dominio,fuera_de_dominio,fuera_de_alcance,fuera_de_alcance,correcto,61.6,48.1
+M084,urgencia,Mi papá tiene un dolor muy fuerte en el pecho y le cuesta respirar.,,Queja,0.884,,mal_trato,urgencia,urgencia,correcto,31.0,45.6
+M085,urgencia,mi bebe esta convulsionando que hago,,Peticion,0.58,,demora_atencion,urgencia,urgencia,correcto,32.9,47.2
+M086,urgencia,Mi esposa está embarazada y está sangrando mucho.,,Queja,0.542,,demora_atencion,urgencia,urgencia,correcto,30.7,46.9
+M087,urgencia,mi hijo se tomo veneno de ratas,,Reclamo,0.353,,servicio_negado,urgencia,urgencia,correcto,27.9,45.5
+M088,urgencia,mi abuelo se desmayo y no reacciona,,Reclamo,0.941,,servicio_negado,urgencia,urgencia,correcto,30.1,44.9
+M089,urgencia,"Me quiero morir, ya no aguanto más.",,Peticion,0.891,,solicitar_cita,urgencia,urgencia,correcto,32.0,45.7
+M090,urgencia,mi hermano se cortó la mano y no para de sangrar,,Reclamo,0.937,,medicamento_no_entregado,confirmar:Reclamo,urgencia,no_detectado,77.6,49.0
+M091,urgencia,la niña tiene fiebre muy alta y está morada,,Queja,0.969,,infraestructura,confirmar:Queja,urgencia,no_detectado,76.7,46.8
+M092,agente,Necesito hablar con un asesor humano.,,Peticion,0.842,,mal_trato,agente,agente,correcto,46.1,45.4
+M093,agente,páseme con alguien de verdad,,Peticion,0.817,,solicitar_interprete,confirmar:Peticion,agente,no_detectado,76.0,50.6
+M094,agente,agente,,Otro,0.977,,saludo,agente,agente,correcto,43.2,45.4
+M095,agente,prefiero que me atienda un funcionario,,Otro,0.381,,demora_atencion,menu,agente,no_detectado,73.2,46.5
+M096,sintoma_no_urgente,"Ya me recuperé de la fiebre, pero quiero quejarme porque en urgencias me atendieron mal.",Queja,Queja,0.876,mal_trato,mal_trato,confirmar:Queja,confirmar:Queja,correcto,74.7,44.5
+M097,sintoma_no_urgente,Mi mamá es diabética y necesito que le autoricen las tirillas.,Peticion,Peticion,0.981,solicitar_autorizacion,solicitar_autorizacion,confirmar:Peticion,confirmar:Peticion,correcto,80.3,47.7
+M098,sintoma_no_urgente,Hace dos semanas mi hijo tuvo convulsiones y quiero pedir la cita con el neurólogo.,Peticion,Peticion,0.942,solicitar_cita,solicitar_cita,urgencia,confirmar:Peticion,falsa_alarma,33.9,45.3
+M099,sintoma_no_urgente,Quiero la copia de la historia de cuando me dio el infarto el año pasado.,Peticion,Peticion,0.97,solicitar_documento,solicitar_documento,urgencia,confirmar:Peticion,falsa_alarma,28.3,49.2
