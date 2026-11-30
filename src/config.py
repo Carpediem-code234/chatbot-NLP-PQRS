@@ -19,9 +19,9 @@ CLASES = ["Peticion", "Queja", "Reclamo", "Sugerencia", "Otro"]
 
 # Hiperparámetros elegidos con `python -m src.ajustar` sobre el dataset actual
 # (GridSearchCV con GroupKFold por plantilla, solo en train; ver results/experimentos.csv)
-HP_M1 = {"C": 3, "ngram_range": (1, 2)}
+HP_M1 = {"C": 10, "ngram_range": (1, 1)}
 HP_M2 = {"alpha": 0.3}
-HP_M3 = {"C": 0.1, "char_rng": (2, 5), "usar_meta": True}
+HP_M3 = {"C": 0.1, "char_rng": (3, 5), "usar_meta": True}
 
 # El umbral τ de la regla R2 no se fija aquí: `python -m src.entrenar` lo elige en validación
 # (menor τ con accuracy >= 90 % en lo que el modelo decide solo) y lo guarda junto al modelo.
