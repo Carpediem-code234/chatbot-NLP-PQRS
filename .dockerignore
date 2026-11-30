@@ -1,9 +1,27 @@
-.git
-.venv
+# Lo que NO entra al contexto de la imagen (ver Dockerfile)
+
+# Secretos y entorno local
 .env
+.env.*
+.venv
+.claude
+.vscode
+
+# Datos y modelos pesados o personales
 data/external
 data/*.db
-models/*.joblib
+data/registros_nuevos.csv
+models
+
+# No se usan para el servicio
+.git
 notebooks
 results
-__pycache__
+tests
+docs
+AUDITORIA_PROYECTO
+**/__pycache__
+.pytest_cache
+*.ipynb
+*.zip
+*.tgz
