@@ -13,6 +13,10 @@ ipykernel==7.4.0
 fastapi==0.165.0
 uvicorn==0.54.0
 httpx==0.28.1
+# Traductor wayuunaiki → español (opcional: sin el modelo en models/traductor_wayuu/ el bot usa solo el glosario)
+ctranslate2==4.9.1
+sentencepiece==0.2.3
+sacremoses==0.2.0
 python-dotenv==1.2.3
 # Solo para el modelo BETO (sección 8 del notebook 02, ejecutar en Colab con GPU):
 # torch transformers datasets accelerate
