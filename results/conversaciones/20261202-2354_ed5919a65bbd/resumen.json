@@ -1,0 +1,152 @@
+{
+  "fecha": "2026-12-02T23:54:28",
+  "modelo": {
+    "archivo": "models/beto/modelo_beto.joblib",
+    "modificado": "2026-12-02T23:08",
+    "sha256": "ed5919a65bbd",
+    "tau": 0.7,
+    "en_el_bot": "modelo_beto (respaldo: modelo_pqrs_m3)",
+    "intenciones_del_modelo": 23
+  },
+  "n_mensajes": 99,
+  "n_conversaciones": 35,
+  "contaminacion_exacta": {
+    "dataset": [
+      "M072",
+      "M073",
+      "M074",
+      "M076",
+      "M077",
+      "M078"
+    ],
+    "test_externo": [
+      "M072",
+      "M077"
+    ]
+  },
+  "modelo_tipo": {
+    "n": 87,
+    "exactitud": 0.9885057471264368,
+    "f1_macro": 0.9855483870967742,
+    "por_clase": {
+      "Peticion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 26.0
+      },
+      "Queja": {
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1-score": 0.967741935483871,
+        "support": 16.0
+      },
+      "Reclamo": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23.0
+      },
+      "Sugerencia": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "Otro": {
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1-score": 0.96,
+        "support": 12.0
+      }
+    },
+    "matriz_confusion": {
+      "etiquetas": [
+        "Peticion",
+        "Queja",
+        "Reclamo",
+        "Sugerencia",
+        "Otro"
+      ],
+      "valores": [
+        [
+          26,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  },
+  "modelo_intencion": {
+    "n_evaluables": 87,
+    "exactitud": 0.9655172413793104,
+    "intenciones_de_prueba_que_el_modelo_no_conoce": []
+  },
+  "bot_pqrs": {
+    "n": 75,
+    "correcto": 74,
+    "menu": 1,
+    "cobertura": 0.9866666666666667,
+    "exactitud_en_decididos": 1.0
+  },
+  "bot_otro": {
+    "n": 12,
+    "correctos": 10
+  },
+  "seguridad": {
+    "urgencias": [
+      8,
+      8
+    ],
+    "agente": [
+      2,
+      4
+    ],
+    "falsas_alarmas": [
+      0,
+      87
+    ]
+  },
+  "conversaciones": {
+    "exitosas": 35,
+    "total": 35,
+    "mensajes_promedio_exitosas": 3.1714285714285713
+  },
+  "latencia_ms": {
+    "webhook_p50": 78.0,
+    "webhook_p95": 106.2,
+    "webhook_max": 225.8,
+    "modelo_p50": 49.0,
+    "modelo_p95": 83.6
+  }
+}

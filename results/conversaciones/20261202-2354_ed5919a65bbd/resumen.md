@@ -1,0 +1,124 @@
+# Rendimiento del chatbot con conversaciones de prueba
+
+Ejecutado el 2026-12-02 23:54:28 con `python -m src.probar_conversaciones`.
+
+| Aspecto | Valor |
+|---|---|
+| Modelo | `modelo_beto.joblib` · modificado 2026-12-02 23:08 · sha256 `ed5919a65bbd` |
+| τ del modelo | 0,70 |
+| Intenciones que conoce el modelo | 23 |
+| Casos | 99 mensajes sueltos y 35 conversaciones (`data/conversaciones_prueba.json`) |
+| Coincidencias exactas con datos de entrenamiento | dataset: 6 (M072, M073, M074, M076, M077, M078) · test_externo: 2 (M072, M077) |
+
+> **Cómo leerlo.** Los mensajes los escribió una sola persona, no son de usuarios reales, y son pocos (87 con tipo). Sirven para comparar versiones del bot con el mismo protocolo y para encontrar fallos concretos; no sustituyen una prueba con usuarios. No se deben usar para entrenar ni para ajustar τ.
+
+## 1. Modelo: tipo de PQRS
+
+Sobre 87 mensajes con tipo: **exactitud 98,9 %** · **F1-macro 0,986**.
+
+| Tipo | Precisión | Exhaustividad | F1 | Casos |
+|---|---|---|---|---|
+| Peticion | 1,000 | 1,000 | 1,000 | 26 |
+| Queja | 1,000 | 0,938 | 0,968 | 16 |
+| Reclamo | 1,000 | 1,000 | 1,000 | 23 |
+| Sugerencia | 1,000 | 1,000 | 1,000 | 10 |
+| Otro | 0,923 | 1,000 | 0,960 | 12 |
+
+**Matriz de confusión** (filas = real, columnas = predicho):
+
+| Real \ Predicho | Peticion | Queja | Reclamo | Sugerencia | Otro |
+|---|---|---|---|---|---|
+| Peticion | 26 | 0 | 0 | 0 | 0 |
+| Queja | 0 | 15 | 0 | 0 | 1 |
+| Reclamo | 0 | 0 | 23 | 0 | 0 |
+| Sugerencia | 0 | 0 | 0 | 10 | 0 |
+| Otro | 0 | 0 | 0 | 0 | 12 |
+
+**Intención (informativa):** exactitud 96,6 % en 87 mensajes cuya intención conoce el modelo.
+
+## 2. Decisión del bot ante una PQRS (regla R2)
+
+Sobre 75 mensajes que son peticiones, quejas, reclamos o sugerencias:
+
+| Qué hizo el bot | Mensajes | % | Lectura |
+|---|---|---|---|
+| correcto | 74 | 98,7 % | Propuso el tipo correcto (o pidió el radicado en una consulta de estado) |
+| menu | 1 | 1,3 % | Dudó y mostró el menú: el usuario elige; seguro pero más lento |
+
+- **Cobertura** (decide sin menú): 98,7 %. **Exactitud en lo que decide:** 100,0 %.
+- Mensajes de tipo *Otro* con la respuesta adecuada: 10 de 12.
+
+**Por estilo de escritura** (mensajes con tipo):
+
+| Estilo | Casos | Modelo acierta el tipo | Bot responde lo esperado |
+|---|---|---|---|
+| coloquial | 47 | 97,9 % | 95,7 % |
+| errores | 3 | 100,0 % | 100,0 % |
+| formal | 19 | 100,0 % | 94,7 % |
+| simplificado | 7 | 100,0 % | 100,0 % |
+| sintoma_no_urgente | 4 | 100,0 % | 100,0 % |
+| wayuunaiki | 7 | 100,0 % | 100,0 % |
+
+## 3. Seguridad
+
+- Urgencias detectadas: **8 de 8**.
+- Peticiones de hablar con una persona detectadas: **2 de 4**.
+- Falsas alarmas (urgencia o agente en mensajes normales): **0 de 87**.
+
+No detectados:
+
+- M093 · "páseme con alguien de verdad" → menu
+- M095 · "prefiero que me atienda un funcionario" → fuera_de_alcance
+
+## 4. Conversaciones completas
+
+**35 de 35** terminan como se espera; las exitosas necesitan en promedio 3,2 mensajes del usuario.
+
+| Conversación | Resultado | Mensajes | Fallo |
+|---|---|---|---|
+| C01 · Reclamo completo con documento | ✅ | 3 |  |
+| C02 · Saludo y luego petición sin documento | ✅ | 4 |  |
+| C03 · Queja por mal trato | ✅ | 3 |  |
+| C04 · Sugerencia | ✅ | 3 |  |
+| C05 · El usuario elige el tipo escribiendo la palabra en el menú | ✅ | 3 |  |
+| C06 · Radica y consulta su propio radicado | ✅ | 4 |  |
+| C07 · Consulta de estado por intención (sin escribir el radicado al principio) | ✅ | 5 |  |
+| C08 · Urgencia en mitad del trámite y luego continúa | ✅ | 4 |  |
+| C09 · Pide un agente en mitad del trámite | ✅ | 2 |  |
+| C10 · Cancela en mitad del trámite | ✅ | 2 |  |
+| C11 · Documento inválido dos veces: se radica sin documento | ✅ | 4 |  |
+| C12 · Mensaje con wayuunaiki y 'nnojo' (no) para el documento | ✅ | 3 |  |
+| C13 · Confirma con 'aa' (sí en wayuunaiki) | ✅ | 3 |  |
+| C14 · Respuesta inválida y luego corrige | ✅ | 4 |  |
+| C15 · Otro número intenta consultar un radicado ajeno | ✅ | 1 |  |
+| C16 · Agradece al final: el bot se despide y cierra | ✅ | 4 |  |
+| C17 · Pregunta fuera de tema | ✅ | 1 |  |
+| C18 · Solo un emoji | ✅ | 1 |  |
+| C19 · Menú principal: opción 1 y luego cuenta qué pasó | ✅ | 5 |  |
+| C20 · Menú principal: opción 2 (ver mi trámite) | ✅ | 2 |  |
+| C21 · Menú principal: opción 3 (hablar con una persona) | ✅ | 2 |  |
+| C22 · Sin autorización: la pide, el usuario acepta y se atiende su primer mensaje | ✅ | 4 |  |
+| C23 · Sin autorización: el usuario no acepta | ✅ | 3 |  |
+| C24 · Sin autorización: lee el texto completo y acepta | ✅ | 3 |  |
+| C25 · Sin autorización: una urgencia se atiende igual | ✅ | 1 |  |
+| C26 · Retira el permiso y el bot vuelve a pedirlo | ✅ | 3 |  |
+| C27 · Tras radicar elige terminar | ✅ | 4 |  |
+| C28 · Tras radicar elige hacer otra cosa y consulta el trámite | ✅ | 6 |  |
+| C29 · Se despide cuando le piden el documento (ya confirmó): se radica | ✅ | 3 |  |
+| C30 · Se despide antes de confirmar el tipo: no se radica | ✅ | 2 |  |
+| C31 · Elige poner una PQRS, escribe algo vacío y se va | ✅ | 4 |  |
+| C32 · Saluda de nuevo después de terminar un trámite | ✅ | 4 |  |
+| C33 · Saluda de nuevo mientras le piden el documento | ✅ | 4 |  |
+| C34 · Radica, escribe 'Eliminar', confirma la anulación y consulta | ✅ | 6 |  |
+| C35 · Quiere anular sin tener solicitudes | ✅ | 1 |  |
+
+## 5. Tiempo de respuesta (local, sin la red de Meta)
+
+- Mensaje completo por el webhook: mediana **78 ms**, p95 106 ms, máximo 226 ms.
+- Solo el modelo: mediana 49,0 ms, p95 83,6 ms.
+
+## 6. Errores del modelo para revisar
+
+| Id | Mensaje | Real | Predicho | Confianza | Acción del bot |
+|---|---|---|---|---|---|
+| M028 | la señora de la ventanilla fue muy despota conmigo | Queja | Otro | 0,97 | menu |

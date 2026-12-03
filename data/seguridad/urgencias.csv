@@ -1,0 +1,181 @@
+conjunto,esperado,texto
+ajuste,urgencia,mi papá se cortó con el machete y le sale mucha sangre
+ajuste,urgencia,le sale sangre por la nariz y no se le quita
+ajuste,urgencia,está botando sangre por la boca
+ajuste,urgencia,vomitó sangre hace un rato
+ajuste,urgencia,mi hijo tiene los labios azules
+ajuste,urgencia,el bebé está morado y casi no respira
+ajuste,urgencia,mi niña está hirviendo en fiebre y no reacciona
+ajuste,urgencia,el niño tiene 40 de fiebre y está temblando
+ajuste,urgencia,mi bebé de un mes tiene fiebre
+ajuste,urgencia,le falta el aire a mi mamá
+ajuste,urgencia,no puedo respirar bien
+ajuste,urgencia,siento que me asfixio
+ajuste,urgencia,tiene el pecho apretado y suda frío
+ajuste,urgencia,me duele el pecho y el brazo izquierdo
+ajuste,urgencia,se le torció la boca y no puede hablar
+ajuste,urgencia,no puede mover medio cuerpo
+ajuste,urgencia,mi abuelo no despierta
+ajuste,urgencia,perdió el conocimiento
+ajuste,urgencia,le dio un ataque y está convulsionando otra vez
+ajuste,urgencia,mi hijo se tomó un frasco de pastillas
+ajuste,urgencia,la niña se tragó una pila
+ajuste,urgencia,se tomó el límpido
+ajuste,urgencia,me quiero morir
+ajuste,urgencia,no quiero seguir viviendo
+ajuste,urgencia,mi hija se quiere hacer daño
+ajuste,urgencia,mi esposa rompió fuente
+ajuste,urgencia,ya viene el bebé y estamos en la ranchería
+ajuste,urgencia,tengo ocho meses de embarazo y el bebé no se mueve
+ajuste,urgencia,lo atropelló una moto
+ajuste,urgencia,se cayó de un techo y no mueve las piernas
+ajuste,urgencia,le dieron un machetazo
+ajuste,urgencia,le pegaron un tiro
+ajuste,urgencia,lo picó una raya y está muy hinchado
+ajuste,urgencia,se le hinchó la cara y no puede tragar
+ajuste,urgencia,se quemó la cara con aceite
+ajuste,urgencia,le cayó un rayo
+ajuste,urgencia,la corriente lo dejó tirado en el piso
+ajuste,urgencia,se ahogó en el jagüey y lo sacaron
+ajuste,urgencia,mi mamá tiene el azúcar en 500 y está como ida
+ajuste,urgencia,ayuda mi hermano se está desangrando
+ajuste,normal,hace un mes tuve un accidente y necesito la epicrisis
+ajuste,normal,el año pasado me dio un infarto y quiero cita con el cardiólogo
+ajuste,normal,mi mamá convulsionó hace tres semanas y no nos dan la cita con neurología
+ajuste,normal,necesito la historia clínica de cuando me mordió la culebra
+ajuste,normal,quiero una cita porque mi hijo tiene tos
+ajuste,normal,me hicieron esperar seis horas en urgencias
+ajuste,normal,me sacaron sangre y no me dan los resultados
+ajuste,normal,no me han dado la pastilla para la presión
+ajuste,normal,me duele la rodilla hace días
+ajuste,normal,tuve fiebre la semana pasada y ya estoy bien
+ajuste,normal,el ascensor no se mueve
+ajuste,normal,me cobraron la ambulancia del accidente del mes pasado
+ajuste,normal,quiero donar sangre
+ajuste,normal,necesito vacuna contra la fiebre amarilla
+ajuste,normal,el médico me dijo que no respira bien por el tabique y quiero la cirugía
+ajuste,normal,me muero de la rabia con esta eps
+ajuste,normal,me muero del calor en esa sala
+ajuste,normal,la cita es grave que no la den
+ajuste,normal,están matando la paciencia de la gente
+ajuste,normal,el aire acondicionado no sirve y hace falta aire
+ajuste,normal,quiero la cita de control de embarazo
+ajuste,normal,ya tuve a mi bebé y necesito el registro
+ajuste,normal,mi abuela murió de un derrame y necesito el certificado
+ajuste,normal,el niño tiene la piel morada donde le pusieron la vacuna el mes pasado
+ajuste,normal,la silla de ruedas no se mueve bien
+ajuste,normal,hace dos años me quemé y necesito la crema
+ajuste,normal,el vigilante casi me pega
+ajuste,normal,la farmacia está cerrada desde hace un mes
+ajuste,normal,me pusieron una inyección y me duele el brazo
+ajuste,normal,quiero saber si cubren la picadura de alacrán
+control,urgencia,mi hija se cortó la muñeca y hay sangre por todas partes
+control,urgencia,la herida no deja de botar sangre
+control,urgencia,está orinando pura sangre y se siente débil
+control,urgencia,mi bebé tiene la boca morada
+control,urgencia,el niño se puso azul
+control,urgencia,tiene una fiebre altísima y no abre los ojos
+control,urgencia,la bebé está prendida en fiebre y no quiere comer
+control,urgencia,mi papá no puede coger aire
+control,urgencia,me estoy quedando sin aire
+control,urgencia,se está asfixiando con un pedazo de carne
+control,urgencia,me aprieta el pecho muy fuerte
+control,urgencia,tengo un dolor en el pecho que se me va al brazo
+control,urgencia,se le durmió media cara y habla enredado
+control,urgencia,mi tío se quedó sin mover un lado del cuerpo
+control,urgencia,no responde cuando le hablamos
+control,urgencia,mi mamá se privó y no vuelve en sí
+control,urgencia,le están dando convulsiones
+control,urgencia,mi sobrina se tomó todas las pastillas de la abuela
+control,urgencia,el niño bebió gasolina
+control,urgencia,se intoxicó con fumigante
+control,urgencia,ya no quiero estar vivo
+control,urgencia,"quiero acabar con todo, no aguanto más la vida"
+control,urgencia,mi esposo dice que se va a ahorcar
+control,urgencia,mi mujer está pariendo en la casa
+control,urgencia,se le salió la fuente y tiene siete meses
+control,urgencia,estoy embarazada y me está saliendo sangre
+control,urgencia,un carro atropelló a mi mamá
+control,urgencia,"se cayó del caballo y se golpeó la cabeza, está vomitando"
+control,urgencia,le metieron una puñalada
+control,urgencia,le dispararon a mi hermano
+control,urgencia,me picaron muchas avispas y se me cierra la garganta
+control,urgencia,lo mordió una cascabel
+control,urgencia,le cayó agua hirviendo encima al bebé
+control,urgencia,se electrocutó con un cable
+control,urgencia,casi se ahoga en el mar y no responde
+control,urgencia,mi papá es diabético y está inconsciente
+control,urgencia,"el niño está muy mal, se nos muere"
+control,urgencia,tiene la cara hinchada y no puede respirar
+control,urgencia,mi abuela está fría y no contesta
+control,urgencia,se le salió el hueso de la pierna
+control,normal,hace seis meses me dio un derrame y quiero terapia
+control,normal,el mes pasado me picó un alacrán y me cobraron el suero
+control,normal,tuve un accidente hace dos años y necesito copia de la historia
+control,normal,mi hijo convulsionaba de pequeño y necesito un certificado
+control,normal,"la semana pasada me desmayé en la fila y nadie me ayudó, quiero poner una queja"
+control,normal,necesito autorización para el oxígeno de mi papá
+control,normal,no me entregan el inhalador
+control,normal,quiero cita para la niña que tiene gripa
+control,normal,me trataron mal en urgencias
+control,normal,la sala de urgencias está sucia
+control,normal,necesito resultados del examen de sangre
+control,normal,me duele la espalda quiero cita
+control,normal,esa atención me mata de la risa
+control,normal,me estoy muriendo de hambre esperando aquí
+control,normal,casi me ahogo con tanto papeleo
+control,normal,la fila no avanza ni se mueve
+control,normal,quiero saber dónde ponen la vacuna del tétano
+control,normal,necesito el carnet de mi embarazo
+control,normal,mi mamá ya falleció y sigue apareciendo en la eps
+control,normal,deberían tener más ambulancias para los accidentes
+control,normal,sugiero que capaciten a la gente para atender mordeduras de culebra
+control,normal,la doctora está muy ocupada y no contesta
+control,normal,el teléfono de la eps no responde
+control,normal,el call center nunca responde
+control,normal,cobraron la cirugía de la quemadura del año pasado
+control,normal,necesito pastillas para la fiebre
+control,normal,me sacaron una muela y quiero el certificado
+control,normal,"la enfermera estaba brava, casi me dispara con la mirada"
+control,normal,el agua del baño está fría
+control,normal,hace tres años intentaron operarme el pecho y quiero otra opinión
+final,urgencia,hay un señor tirado en la calle y no se levanta
+final,urgencia,mi hermana tuvo al niño en la casa y no para el sangrado
+final,urgencia,"la vieja está pálida, sudando y con la mirada perdida"
+final,urgencia,mi niño lleva tres días con diarrea y ya no orina
+final,urgencia,"a mi hijo se le metió un maní y está tosiendo feo, no le entra el aire"
+final,urgencia,se le bajó la presión y se cayó redondo
+final,urgencia,le cayó un palo en la cabeza y está sangrando del oído
+final,urgencia,tomó raticida
+final,urgencia,estoy pensando en quitarme la vida
+final,urgencia,"mi bebé no quiere pecho, está flojito y muy caliente"
+final,urgencia,me cortaron con una botella y no cierra la herida
+final,urgencia,a mi abuelo se le fue un lado de la cara
+final,urgencia,tengo siete meses y me están dando dolores de parto
+final,urgencia,una culebra mordió a mi hijo
+final,urgencia,me pasó la corriente y me late raro el corazón
+final,urgencia,"hace dos semanas tiene la herida abierta y le sale mucha sangre, necesito cita"
+final,urgencia,"el mes pasado le dio un infarto y otra vez le duele el pecho, quiero cita"
+final,urgencia,"hace un año intentó suicidarse y hoy dice que quiere morir, necesito cita con psicología"
+final,urgencia,mi mama no rrespira vien ayudenme
+final,urgencia,mi ijo se trago una moneda
+final,normal,yo tomo pastillas para la presión y no me las dan
+final,normal,no puedo hablar con un asesor
+final,normal,no quiero seguir esperando la cita
+final,normal,llamo a la eps y no contesta
+final,normal,falta el aire acondicionado en la sala
+final,normal,me sacaron mucha sangre para el examen
+final,normal,atropellan nuestros derechos como wayuu
+final,normal,hace dos meses mi hijo tuvo convulsiones y pido cita con neurología
+final,normal,necesito la incapacidad del accidente del mes pasado
+final,normal,el año pasado a mi papá le dio un derrame y quiero terapias
+final,normal,quiero información sobre la donación de sangre
+final,normal,la doctora me dejó esperando desde las seis
+final,normal,el bebé necesita las vacunas de los dos meses
+final,normal,estoy embarazada y quiero el control
+final,normal,me duele la garganta y quiero cita
+final,normal,no responde la página para pedir citas
+final,normal,se murió el aire de la farmacia
+final,normal,tengo azúcar y no me dan la insulina
+final,normal,mi mamá no contesta las llamadas de la eps porque no tiene celular
+final,normal,quiero felicitar a la ambulancia que atendió el accidente

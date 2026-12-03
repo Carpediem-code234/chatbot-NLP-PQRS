@@ -179,6 +179,8 @@ Para ejecutar el notebook 01 se necesita el corpus en `data/external/wayuu.zip`.
 - El test externo lo redactó el mismo equipo que diseñó las plantillas.
 - Glosario wayuunaiki pequeño y sin validar; faltan términos clave (*hospital, cita, vacuna, salud*).
 - La regla de urgencias es una lista de frases, no un modelo: no reemplaza el triage.
+  - Medición del 2026-12-02 (`python -m src.evaluar_urgencias`, frases escritas por Claude, sin usuarios reales ni revisión clínica): con 20 urgencias redactadas **después** de ampliar las reglas detectó **6 de 20** (las reglas anteriores, 3 de 20). Es la cifra más honesta, aunque esas frases buscaban fallos a propósito.
+  - Tras corregir con esas mismas frases detecta 19 de 20, y 8 de 8 en las conversaciones de prueba, cuyos fallos ya se conocían: esas cifras **no miden generalización**. La próxima medición necesita frases de otras personas.
 - El bot no transcribe notas de voz todavía; con el número de prueba de Meta solo atiende a 5 números registrados.
 - Fuera de las 24 h desde el último mensaje del usuario, WhatsApp exige plantillas aprobadas para escribirle (no implementado).
 
