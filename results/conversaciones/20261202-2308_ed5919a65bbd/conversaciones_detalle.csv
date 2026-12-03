@@ -1,0 +1,223 @@
+id,descripcion,exito,fallo,mensajes_usuario,ms_promedio,transcripcion
+C01,Reclamo completo con documento,True,,3,54.3,"👤 Buenas, en la farmacia no me entregaron la insulina de mi esposo
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 1.098.765.432
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00001* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C02,Saludo y luego petición sin documento,True,,4,63.3,"👤 hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 necesito una cita con odontología para mi hijo
+🤖 [confirmar:Peticion] Entendí que es una *petición* (pedir algo), sobre *pedir una cita*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Peticion] ✅ Listo. Registramos tu petición. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00002* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días háb"
+C03,Queja por mal trato,True,,3,51.7,"👤 el portero me insultó cuando llegué con mi mamá enferma
+🤖 [confirmar:Queja] Entendí que es una *queja* (mal trato o mala atención), sobre *mal trato*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 40123987
+🤖 [radicado:Queja] ✅ Listo. Registramos tu queja. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00003* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábile"
+C04,Sugerencia,True,,3,63.8,"👤 sería bueno que dieran las citas por teléfono para no tener que madrugar
+🤖 [confirmar:Sugerencia] Entendí que es una *sugerencia* (una idea para mejorar), sobre *mejorar la atención*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Sugerencia] ✅ Listo. Registramos tu sugerencia. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00004* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días h"
+C05,El usuario elige el tipo escribiendo la palabra en el menú,True,,3,54.0,"👤 pasó algo feo en el hospital ayer
+🤖 [confirmar:Queja] Entendí que es una *queja* (mal trato o mala atención), sobre *mal trato*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Queja] ✅ Listo. Registramos tu queja. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00005* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábile"
+C06,Radica y consulta su propio radicado,True,,4,50.2,"👤 me cobraron la consulta y yo soy subsidiado
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un cobro que no debían hacerte*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00006* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi
+👤 ¿cómo va mi PQRS-20261202-00006?
+🤖 [estado] Tu radicado *PQRS-20261202-00006* (reclamo): ⏎ Estado: *Recibida, en espera de revisión 📥* ⏎ ¿Necesitas algo más? Toca un botón o escribe el número: ⏎ *1* Sí, o"
+C07,Consulta de estado por intención (sin escribir el radicado al principio),True,,5,60.1,"👤 no me dieron el tratamiento para la tiroides
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal). ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00007* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi
+👤 quiero saber cómo va mi trámite
+🤖 [pedir_radicado] Escríbeme tu número de radicado. Se ve así: *PQRS-20261119-00012*.
+👤 PQRS-20261202-00007
+🤖 [estado] Tu radicado *PQRS-20261202-00007* (reclamo): ⏎ Estado: *Recibida, en espera de revisión 📥* ⏎ ¿Necesitas algo más? Toca un botón o escribe el número: ⏎ *1* Sí, o"
+C08,Urgencia en mitad del trámite y luego continúa,True,,4,47.6,"👤 me hicieron pagar la ecografía y la cubre el plan
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un cobro que no debían hacerte*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 espere, mi hijo se puso morado y no respira
+🤖 [urgencia] ⚠️ *Esto puede ser una emergencia.* ⏎ Llama YA al *123* o ve al servicio de urgencias más cercano. ⏎ Este chat no atiende emergencias.
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00008* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C09,Pide un agente en mitad del trámite,True,,2,62.7,"👤 no me han dado la cita de control desde enero
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *una cita que no se cumplió*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 mejor quiero hablar con una persona
+🤖 [agente] 👤 Le avisé a un funcionario. Te escribirá por este chat en horario de atención (lunes a viernes, 7 a. m. a 5 p. m.). ⏎ ¿Necesitas algo más? Toca un botón o escr"
+C10,Cancela en mitad del trámite,True,,2,47.5,"👤 el doctor me trató con desprecio
+🤖 [confirmar:Queja] Entendí que es una *queja* (mal trato o mala atención), sobre *mal trato*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 cancelar
+🤖 [cancelado] Listo, cancelé lo que estábamos haciendo. Cuando quieras, cuéntame qué necesitas."
+C11,Documento inválido dos veces: se radica sin documento,True,,4,48.8,"👤 necesito el certificado de vacunas de mi hija
+🤖 [confirmar:Peticion] Entendí que es una *petición* (pedir algo), sobre *pedir un documento*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no me acuerdo
+🤖 [documento_invalido] No encontré un número de documento. Escríbelo solo con números, o escribe *no tengo*.
+👤 ni idea
+🤖 [radicado:Peticion] ✅ Listo. Registramos tu petición. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00009* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días háb"
+C12,Mensaje con wayuunaiki y 'nnojo' (no) para el documento,True,,3,57.2,"👤 jamayaa, mi achon está ayuulii y no le dieron la cita
+🤖 [confirmar:Reclamo] ¡Jamaya! 👋 ⏎ Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *una cita que no se cumplió*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 nnojo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00010* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C13,Confirma con 'aa' (sí en wayuunaiki),True,,3,53.0,"👤 me cobraron la cita y no debía pagar nada
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un cobro que no debían hacerte*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 aa
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00011* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C14,Respuesta inválida y luego corrige,True,,4,46.1,"👤 no me entregaron los pañales de mi abuelo
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 tal vez
+🤖 [opcion_invalida] Responde solo con el número de la opción, o escribe *cancelar*.
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00012* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C15,Otro número intenta consultar un radicado ajeno,True,,1,19.4,"👤 estado de PQRS-20261202-00001
+🤖 [no_encontrado] No encontré el radicado *PQRS-20261202-00001*. Revisa el número o escribe *agente*."
+C16,Agradece al final: el bot se despide y cierra,True,,4,47.9,"👤 quiero una cita con el nutricionista
+🤖 [confirmar:Peticion] Entendí que es una *petición* (pedir algo), sobre *pedir una cita*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Peticion] ✅ Listo. Registramos tu petición. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00013* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días háb
+👤 muchas gracias
+🤖 [despedida] ¡Gracias por escribirnos! 👋 Terminé la conversación. Si necesitas algo más, escribe *hola*."
+C17,Pregunta fuera de tema,True,,1,66.3,"👤 ¿me recomiendas una película?
+🤖 [menu] Quiero entenderte bien. Tu mensaje es para: ⏎ *1* Pedir algo 📝 ⏎ *2* Poner una queja 😠 ⏎ *3* Hacer un reclamo ⚠️ ⏎ *4* Dar una sugerencia 💡 ⏎ Responde con el *n"
+C18,Solo un emoji,True,,1,20.0,"👤 👍
+🤖 [sin_contenido] No entendí tu mensaje 🤔. ¿Me cuentas con palabras qué necesitas?"
+C19,Menú principal: opción 1 y luego cuenta qué pasó,True,,5,57.6,"👤 hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 1
+🤖 [pedir_descripcion] Cuéntame con tus palabras qué pasó o qué necesitas ✍️ ⏎ Por ejemplo: *no me entregaron un medicamento* o *quiero una cita*.
+👤 me negaron la resonancia que ordenó el médico
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un servicio que te negaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00014* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C20,Menú principal: opción 2 (ver mi trámite),True,,2,48.2,"👤 buenas tardes
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 2
+🤖 [pedir_radicado] Escríbeme tu número de radicado. Se ve así: *PQRS-20261119-00012*."
+C21,Menú principal: opción 3 (hablar con una persona),True,,2,58.1,"👤 hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 3
+🤖 [agente] 👤 Le avisé a un funcionario. Te escribirá por este chat en horario de atención (lunes a viernes, 7 a. m. a 5 p. m.). ⏎ ¿Necesitas algo más? Toca un botón o escr"
+C22,"Sin autorización: la pide, el usuario acepta y se atiende su primer mensaje",True,,4,59.9,"👤 no me entregaron el inhalador de mi hijo
+🤖 [consentimiento] 🔒 *Antes de empezar necesito tu permiso.* ⏎ Para atender tu solicitud voy a guardar: ⏎ • tu número de WhatsApp, ⏎ • lo que me escribas (puede tener datos de tu 
+👤 1
+🤖 [aceptado:confirmar:Reclamo] ✅ Gracias. Guardé tu permiso. ⏎ Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es c
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00015* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C23,Sin autorización: el usuario no acepta,True,,3,39.3,"👤 me cobraron la consulta
+🤖 [consentimiento] 🔒 *Antes de empezar necesito tu permiso.* ⏎ Para atender tu solicitud voy a guardar: ⏎ • tu número de WhatsApp, ⏎ • lo que me escribas (puede tener datos de tu 
+👤 2
+🤖 [consentimiento_rechazado] Entendido, no guardaré tus datos 🙏. ⏎ Sin tu permiso no puedo registrar tu solicitud por este chat; puedes hacerla en la oficina de atención al usuario de tu EP
+👤 me cobraron otra vez
+🤖 [consentimiento] Para seguir necesito tu respuesta 👇 ⏎ 🔒 *Antes de empezar necesito tu permiso.* ⏎ Para atender tu solicitud voy a guardar: ⏎ • tu número de WhatsApp, ⏎ • lo que"
+C24,Sin autorización: lee el texto completo y acepta,True,,3,45.9,"👤 hola
+🤖 [consentimiento] 🔒 *Antes de empezar necesito tu permiso.* ⏎ Para atender tu solicitud voy a guardar: ⏎ • tu número de WhatsApp, ⏎ • lo que me escribas (puede tener datos de tu 
+👤 3
+🤖 [consentimiento_completo] 📄 *Autorización para el tratamiento de datos personales* ⏎ *Responsable:* el equipo del proyecto académico *Chatbot PQRS Salud*. ⏎ *Datos:* número de WhatsApp, 
+👤 1
+🤖 [aceptado:bienvenida] ✅ Gracias. Guardé tu permiso. ⏎ ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición,"
+C25,Sin autorización: una urgencia se atiende igual,True,,1,26.2,"👤 mi papá se desmayó y no respira
+🤖 [urgencia] ⚠️ *Esto puede ser una emergencia.* ⏎ Llama YA al *123* o ve al servicio de urgencias más cercano. ⏎ Este chat no atiende emergencias."
+C26,Retira el permiso y el bot vuelve a pedirlo,True,,3,46.5,"👤 hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 revocar
+🤖 [consentimiento_revocado] Listo, retiré tu permiso. No guardaré nuevos mensajes tuyos. ⏎ Las solicitudes que ya radicaste se seguirán respondiendo, como exige la ley. Si quieres que borr
+👤 quiero una cita
+🤖 [consentimiento] Para seguir necesito tu respuesta 👇 ⏎ 🔒 *Antes de empezar necesito tu permiso.* ⏎ Para atender tu solicitud voy a guardar: ⏎ • tu número de WhatsApp, ⏎ • lo que"
+C27,Tras radicar elige terminar,True,,4,48.0,"👤 no me dieron la droga para la tiroides
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00016* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi
+👤 2
+🤖 [despedida] ¡Gracias por escribirnos! 👋 Terminé la conversación. Si necesitas algo más, escribe *hola*."
+C28,Tras radicar elige hacer otra cosa y consulta el trámite,True,,6,46.5,"👤 quiero que me autoricen una ecografía
+🤖 [confirmar:Peticion] Entendí que es una *petición* (pedir algo), sobre *una autorización*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Peticion] ✅ Listo. Registramos tu petición. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00017* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días háb
+👤 1
+🤖 [menu_principal] ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎ *2* Ver cómo va mi trámite 🔎 ⏎ *3* Hablar con u
+👤 2
+🤖 [pedir_radicado] Escríbeme tu número de radicado. Se ve así: *PQRS-20261119-00012*.
+👤 PQRS-20261202-00017
+🤖 [estado] Tu radicado *PQRS-20261202-00017* (petición): ⏎ Estado: *Recibida, en espera de revisión 📥* ⏎ ¿Necesitas algo más? Toca un botón o escribe el número: ⏎ *1* Sí, "
+C29,Se despide cuando le piden el documento (ya confirmó): se radica,True,,3,60.3,"👤 no me han entregado los pañales de mi mamá
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 Chao
+🤖 [despedida_radicado:Reclamo] Antes de irte registré tu reclamo sin número de documento. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00018* ⏎ Guárdalo para preguntar cómo va. ¡Gracias por e"
+C30,Se despide antes de confirmar el tipo: no se radica,True,,2,60.9,"👤 me cobraron la consulta del especialista
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un cobro que no debían hacerte*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 adiós
+🤖 [despedida_sin_radicar] Listo, terminé la conversación. Tu solicitud *no quedó registrada*. ⏎ ¡Gracias por escribirnos! 👋 Si necesitas algo, escribe *hola*."
+C31,"Elige poner una PQRS, escribe algo vacío y se va",True,,4,52.2,"👤 hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎
+👤 1
+🤖 [pedir_descripcion] Cuéntame con tus palabras qué pasó o qué necesitas ✍️ ⏎ Por ejemplo: *no me entregaron un medicamento* o *quiero una cita*.
+👤 ok
+🤖 [pedir_mas_detalle] Cuéntame un poco más, con tus palabras: ¿qué pasó o qué necesitas? ✍️ ⏎ Si prefieres terminar, escribe *chao*.
+👤 chao
+🤖 [despedida_sin_radicar] Listo, terminé la conversación. Tu solicitud *no quedó registrada*. ⏎ ¡Gracias por escribirnos! 👋 Si necesitas algo, escribe *hola*."
+C32,Saluda de nuevo después de terminar un trámite,True,,4,42.8,"👤 quiero una cita con medicina general
+🤖 [confirmar:Peticion] Entendí que es una *petición* (pedir algo), sobre *pedir una cita*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Peticion] ✅ Listo. Registramos tu petición. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00019* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días háb
+👤 Hola
+🤖 [bienvenida] ¡Hola! 👋 Soy el asistente de *PQRS de salud*. ⏎ ¿Qué quieres hacer? Toca un botón o escribe el número: ⏎ *1* Poner una petición, queja, reclamo o sugerencia 📝 ⏎"
+C33,Saluda de nuevo mientras le piden el documento,True,,4,42.6,"👤 no me han entregado la insulina
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un medicamento que no te entregaron*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 hola
+🤖 [pedir_documento] 👋 ¡Hola de nuevo! Seguimos con tu solicitud. Si prefieres empezar de nuevo, escribe *cancelar*. ⏎ Para registrar tu solicitud necesito tu *número de documento* 
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00020* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi"
+C34,"Radica, escribe 'Eliminar', confirma la anulación y consulta",True,,6,49.2,"👤 me cobraron la terapia y la cubre la EPS
+🤖 [confirmar:Reclamo] Entendí que es un *reclamo* (un servicio que no te dieron o te dieron mal), sobre *un cobro que no debían hacerte*. ⏎ ¿Es correcto? ⏎ *1* Sí ✅ ⏎ *2* No ❌
+👤 1
+🤖 [pedir_documento] Para registrar tu solicitud necesito tu *número de documento* (cédula o tarjeta de identidad). ⏎ Si no lo tienes, escribe *no tengo*.
+👤 no tengo
+🤖 [radicado:Reclamo] ✅ Listo. Registramos tu reclamo. ⏎ Tu número de radicado es: ⏎ *PQRS-20261202-00021* ⏎ Guárdalo para preguntar cómo va. Te responderemos en máximo *15 días hábi
+👤 Eliminar
+🤖 [anular_confirmar] ¿Seguro que quieres anular tu reclamo *PQRS-20261202-00021*? Ya no la tramitaremos. ⏎ *1* Sí, anular ✅ ⏎ *2* No ❌
+👤 1
+🤖 [anulada] Listo, anulé tu reclamo *PQRS-20261202-00021* 🗑️. ⏎ Queda en el historial como anulada. Si lo necesitas, puedes presentarla otra vez. ⏎ ¿Necesitas algo más? Toc
+👤 ¿cómo va mi PQRS-20261202-00021?
+🤖 [estado] Tu radicado *PQRS-20261202-00021* (reclamo): ⏎ Estado: *Anulada por ti 🗑️* ⏎ ¿Necesitas algo más? Toca un botón o escribe el número: ⏎ *1* Sí, otra cosa 👍 ⏎ *2*"
+C35,Quiere anular sin tener solicitudes,True,,1,33.1,"👤 anular
+🤖 [sin_anulables] No encontré solicitudes tuyas que se puedan anular. Solo se pueden anular las que todavía no han sido respondidas."

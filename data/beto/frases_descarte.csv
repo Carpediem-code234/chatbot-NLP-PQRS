@@ -1,0 +1,47 @@
+texto,esperado,clase
+el portero me miró feo y me cerró la puerta en la cara,pqrs,Queja
+la recepcionista es una altanera,pqrs,Queja
+el vigilante fue muy tosco con mi abuela,pqrs,Queja
+me gritaron delante de todo el mundo en la ventanilla,pqrs,Queja
+esa enfermera es muy atravesada,pqrs,Queja
+el doctor ni me miró a la cara y me despachó en dos minutos,pqrs,Queja
+la muchacha de la entrada es una grosera con uno,pqrs,Queja
+los baños del hospital dan asco,pqrs,Queja
+en la sala de espera no hay ni una silla buena,pqrs,Queja
+no había agua en el puesto de salud,pqrs,Queja
+el ascensor del hospital lleva un mes dañado,pqrs,Queja
+me dejaron plantada con la ecografía,pqrs,Reclamo
+la farmacia dice que no hay pastillas para la presión,pqrs,Reclamo
+me sacaron plata que no debía,pqrs,Reclamo
+la eps no quiere pagar el transporte de mi hijo,pqrs,Reclamo
+llevo meses rogando por las gafas de la niña,pqrs,Reclamo
+quiero que me vea un especialista de los huesos,pqrs,Peticion
+me pueden dar un papel que diga que estuve hospitalizado,pqrs,Peticion
+será que me cambian de ips que esta queda muy lejos,pqrs,Peticion
+necesito la formula otra vez que se me mojó,pqrs,Peticion
+ojalá pusieran un puesto de salud más cerca de la ranchería,pqrs,Sugerencia
+estaría bueno que abrieran los sábados,pqrs,Sugerencia
+deberían llamar por el nombre y no por número,pqrs,Sugerencia
+podrían poner letreros en wayuunaiki,pqrs,Sugerencia
+el doctor Pérez es un excelente médico,otro,felicitacion
+muy buena la atención de hoy los felicito,otro,felicitacion
+la enfermera de vacunación es un amor con los niños,otro,felicitacion
+me atendieron súper rápido qué bien,otro,felicitacion
+Dios bendiga a todos en ese hospital,otro,felicitacion
+qué buen servicio el de la ambulancia,otro,felicitacion
+mil gracias por todo,otro,agradecimiento
+gracias ya me solucionaron,otro,agradecimiento
+muy amable muchas gracias,otro,agradecimiento
+le agradezco mucho su ayuda,otro,agradecimiento
+ok gracias,otro,agradecimiento
+hola buen día,otro,saludo
+buenas cómo está,otro,saludo
+hola me puede ayudar,otro,saludo
+quién ganó el partido de ayer,otro,fuera_de_dominio
+cuánto vale un pasaje a Riohacha,otro,fuera_de_dominio
+véndeme una recarga,otro,fuera_de_dominio
+cuéntame un chiste,otro,fuera_de_dominio
+qué día es mañana,otro,fuera_de_dominio
+me sale que no tengo datos en el celular,otro,fuera_de_dominio
+busco trabajo de conductor,otro,fuera_de_dominio
+a qué hora juega la selección,otro,fuera_de_dominio

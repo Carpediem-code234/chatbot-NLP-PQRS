@@ -1,0 +1,99 @@
+{
+  "fecha": "2026-12-02 23:06",
+  "nucleos": 4,
+  "conversion": {
+    "fecha": "2026-12-03 04:02",
+    "repositorio": "FASE-3-Mejoras@bb50dbd",
+    "cuantizacion": "int8",
+    "tau": 0.7,
+    "temperatura": {
+      "tipo": 1.6013846089329582,
+      "intencion": 1.139617548203979
+    },
+    "comparacion": [
+      {
+        "cuantizacion": "int8",
+        "tarea": "tipo",
+        "MB": 113,
+        "misma_clase": 1.0,
+        "cambia_decision": 0.0029411764705882353,
+        "dif_confianza_media": 0.0009132696432061493,
+        "dif_prob_max": 0.19789862632751465
+      },
+      {
+        "cuantizacion": "int8",
+        "tarea": "intencion",
+        "MB": 113,
+        "misma_clase": 0.9990196078431373,
+        "cambia_decision": 0.00196078431372549,
+        "dif_confianza_media": 0.002058550948277116,
+        "dif_prob_max": 0.21418535709381104
+      }
+    ],
+    "latencia_cpu_colab": {
+      "p50_ms": 60.6,
+      "p95_ms": 76.5,
+      "nucleos": 2
+    },
+    "versiones": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.23.0",
+      "ctranslate2": "4.9.1",
+      "numpy": "2.4.6"
+    }
+  },
+  "fidelidad": {
+    "tipo": {
+      "textos": 1020,
+      "mismos_tokens": 1.0,
+      "misma_clase": 0.9990196078431373,
+      "cambia_decision": 0.000980392156862745,
+      "dif_prob_max": 0.14825445413589478,
+      "cumple": true
+    },
+    "intencion": {
+      "textos": 1020,
+      "mismos_tokens": 1.0,
+      "misma_clase": 0.9990196078431373,
+      "cambia_decision": 0.00196078431372549,
+      "dif_prob_max": 0.15911555290222168,
+      "cumple": true
+    }
+  },
+  "latencia": {
+    "BETO 1 hilos": {
+      "p50_ms": 61.0,
+      "p95_ms": 83.1,
+      "max_ms": 91.4
+    },
+    "BETO 2 hilos": {
+      "p50_ms": 49.4,
+      "p95_ms": 77.8,
+      "max_ms": 105.9
+    },
+    "BETO 4 hilos": {
+      "p50_ms": 118.4,
+      "p95_ms": 184.5,
+      "max_ms": 231.7
+    },
+    "M3": {
+      "p50_ms": 46.3,
+      "p95_ms": 50.0,
+      "max_ms": 77.4
+    }
+  },
+  "memoria_mb": {
+    "beto_tipo_e_intencion": 348,
+    "proceso_con_traductor_wayuu": 1422
+  },
+  "criterio_3": {
+    "maximo_p95_ms": 300,
+    "hilos": 2,
+    "p50_ms": 49.4,
+    "p95_ms": 77.8,
+    "max_ms": 105.9,
+    "cumple": true
+  },
+  "fiel": true
+}

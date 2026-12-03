@@ -18,5 +18,7 @@ ctranslate2==4.9.1
 sentencepiece==0.2.3
 sacremoses==0.2.0
 python-dotenv==1.2.3
-# Solo para el modelo BETO (sección 8 del notebook 02, ejecutar en Colab con GPU):
-# torch transformers datasets accelerate
+# Solo para BETO, en Colab con GPU (no hacen falta en este equipo):
+#   notebook 02, sección 8: torch transformers datasets accelerate
+#   notebook 04: torch transformers (ya vienen en Colab)
+#   notebook 05: además instala ctranslate2 4.9.1 (la misma versión que usa el bot)
