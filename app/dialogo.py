@@ -130,7 +130,9 @@ class Dialogo:
                 self.notificar(tel, f"✅ *Modelo actualizado*\n{resumen}")
             else:
                 self.notificar(tel, f"✅ *Modelo de respaldo (M3) actualizado*\n{resumen}\n"
-                                    "⚠️ El bot responde con BETO, que *no cambió*: se entrena aparte, en Colab.")
+                                    "⚠️ El bot responde con BETO, que *no cambió*: se entrena aparte, en Colab. "
+                                    "Para ponerlo al día, en el equipo del bot: `python -m src.preparar_beto` y "
+                                    "después el notebook 05 (pasos en docs/REENTRENAR_BETO.md).")
         else:
             self.notificar(tel, f"⚠️ El reentrenamiento falló; sigo con el modelo anterior.\n{resumen}")
 

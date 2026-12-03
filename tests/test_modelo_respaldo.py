@@ -108,5 +108,5 @@ def test_nuevo_avisa_que_beto_no_se_reentrena(con, tmp_path, monkeypatch):
     assert "respaldo (M3)" in bot._pedir_reentreno("57300")
     guardar(tmp_path / "m3.joblib", "Peticion", "solicitar_cita")       # lo que deja el reentrenamiento
     bot._fin_reentreno("57300", True, "F1 0,80")
-    assert "BETO, que *no cambió*" in avisos[0]
+    assert "BETO, que *no cambió*" in avisos[0] and "src.preparar_beto" in avisos[0]
     assert bot.modelo.predecir("x")["tipo"] == "Queja" and bot.modelo.respaldo.predecir("x")["tipo"] == "Peticion"

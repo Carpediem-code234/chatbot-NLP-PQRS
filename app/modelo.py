@@ -6,6 +6,7 @@
 * `cargar_modelo`: lo que usa el servicio. Con MODELO_PATH sin definir, el bot usa M3 solo, como siempre.
 """
 import logging
+import threading
 from pathlib import Path
 
 import joblib
@@ -88,4 +89,32 @@ def cargar_modelo(ruta, ruta_respaldo=MODELO):
             raise
         log.error("No se pudo cargar %s (%s: %s). El bot usa %s.", ruta, type(e).__name__, e, ruta_respaldo.name)
         return Modelo(ruta_respaldo)
+    revisar_huella(principal)
     return ModeloConRespaldo(principal, Modelo(ruta_respaldo)) if hay_respaldo else principal
+
+
+def revisar_huella(modelo: Modelo, en_segundo_plano: bool = True):
+    """Avisa en el log si BETO se entrenó con otros datos (p. ej. tras agregar registros con #nuevo).
+
+    Solo aplica a BETO, que guarda en beto.json la huella de sus datos. Cargar los datos tarda unos segundos: por eso
+    corre en un hilo aparte y no retrasa el arranque. Devuelve el estado cuando corre en primer plano (pruebas)."""
+    carpeta = getattr(modelo.m_tipo, "ruta", None)
+    if not carpeta or not (Path(carpeta) / "beto.json").exists():
+        return None
+
+    def revisar():
+        from src.preparar_beto import estado
+        try:
+            e = estado(modelo.ruta)
+        except Exception as ex:                       # un aviso nunca debe tumbar el bot
+            log.warning("No se pudo comparar BETO con los datos actuales: %s", ex)
+            return None
+        if e["al_dia"] is False:
+            log.warning("BETO se entrenó con otros datos (huella %s; los actuales: %s). Para ponerlo al día: "
+                        "python -m src.preparar_beto y el notebook 05 en Colab.", e["huella_beto"], e["huella_datos"])
+        return e
+
+    if en_segundo_plano:
+        threading.Thread(target=revisar, name="huella-beto", daemon=True).start()
+        return None
+    return revisar()

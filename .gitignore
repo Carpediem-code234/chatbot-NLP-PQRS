@@ -45,3 +45,5 @@ data/*.db-journal
 
 # Registros agregados con #nuevo (los genera el bot en cada instalación)
 data/raw/registros_nuevos.csv
+# Datos empaquetados para reentrenar BETO en Colab (incluyen los registros anteriores)
+data/beto/datos_beto.zip
