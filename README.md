@@ -60,25 +60,28 @@ F1-macro en la clasificación del **tipo de PQRS** (5 clases). Modelo reentrenad
 | Modelo | F1 train | F1 val | AUC val | F1 test | F1 externo | F1 test (10 particiones) | F1 externo (10 particiones) |
 |---|---|---|---|---|---|---|---|
 | M0 · Clase mayoritaria | 0,113 | 0,088 | 0,500 | 0,103 | 0,087 | — | — |
-| M1 · Baseline: TF-IDF palabras + regresión logística | 1,000 | **0,880** | 0,988 | **0,773** | **0,828** | **0,883 ± 0,041** | 0,832 ± 0,039 |
+| M1 · Baseline: TF-IDF palabras + regresión logística | 1,000 | 0,880 | 0,988 | 0,773 | 0,828 | 0,883 ± 0,041 | 0,832 ± 0,039 |
 | M2 · TF-IDF + Naive Bayes complementario | 0,996 | 0,797 | 0,993 | 0,737 | 0,743 | 0,829 ± 0,045 | 0,774 ± 0,026 |
-| **M3 · Propuesto** (desplegado) | 0,999 | 0,824 | 0,992 | 0,750 | 0,785 | 0,872 ± 0,042 | **0,852 ± 0,029** |
+| M3 · TF-IDF + SVM calibrada (respaldo del bot) | 0,999 | 0,824 | 0,992 | 0,750 | 0,785 | 0,872 ± 0,042 | 0,852 ± 0,029 |
+| **M4 · BETO** (modelo del bot con `MODELO_PATH`; media de 3 semillas, `results/beto/`) | 1,000 | **0,932** | — | **0,938** | **0,957** | **0,972 ± 0,013** | **0,969 ± 0,011** |
 
 - **Hiperparámetros** (GridSearchCV con `GroupKFold` por plantilla, solo sobre train; bitácora en `results/experimentos.csv`): M1 `C=10`, unigramas; M2 `alpha=0,3`; M3 `C=0,1`, n-gramas de caracteres 3–5.
 - **M1 y M3 están empatados dentro de la variación.**
   - M1 es mejor en la partición principal y en plantillas no vistas (0,883 frente a 0,872 en 10 particiones).
   - M3 es mejor en el test externo (0,852 frente a 0,832).
-  - Se despliega M3 porque sus probabilidades calibradas alimentan la regla R2 y sus n-gramas de caracteres toleran errores de escritura.
+  - Entre los modelos clásicos se eligió M3 porque sus probabilidades calibradas alimentan la regla R2 y sus n-gramas de caracteres toleran errores de escritura.
   - Ojo: el test externo ya no es independiente, porque el generador del dataset parafrasea algunos de sus errores.
-- **Sobreajuste:** todos los modelos llegan a F1 ≈ 1,0 en train y caen a 0,74–0,77 en test (brecha ≈ 0,23–0,26). Los modelos memorizan las plantillas; la brecha refleja la **poca diversidad de los datos sintéticos**. Se ve en `results/figuras/f1_por_modelo.png`.
-- **Punto débil: la clase *Otro*** (saludos, agradecimientos, fuera de dominio): recall 0,30 en test con M3 (`results/figuras/matrices_confusion_m3.png`). Las demás: Petición 0,76, Queja 0,76, Reclamo 0,99, Sugerencia 0,91.
+- **BETO supera a los modelos clásicos** en validación, test y externo, y cumplió los 4 criterios fijados antes de medirlo (`notebooks/04_beto_colab.ipynb`). Su cifra externa es algo optimista: la tasa de aprendizaje se eligió viendo test y externo del notebook 02.
+- **Sobreajuste:** M1, M2 y M3 llegan a F1 ≈ 1,0 en train y caen a 0,74–0,77 en test (brecha ≈ 0,23–0,26); BETO cae a 0,94 (brecha ≈ 0,06). Los modelos memorizan las plantillas; la brecha refleja la **poca diversidad de los datos sintéticos**. Se ve en `results/figuras/f1_por_modelo.png`.
+- **Punto débil de M3: la clase *Otro*** (saludos, agradecimientos, fuera de dominio): recall 0,30 en test (`results/figuras/matrices_confusion_m3.png`). Las demás: Petición 0,76, Queja 0,76, Reclamo 0,99, Sugerencia 0,91.
 - **Umbral τ = 0,65:** se elige en validación como el menor τ con ≥ 95 % de exactitud en lo que el bot decide solo. Con ese valor decide solo en el 88 % de los mensajes de validación, con 96 % de exactitud; el resto lo resuelve preguntando (`results/umbral_tau.csv`).
 - La **intención fina** (23 clases) todavía no se evalúa en `src/entrenar.py`. El bot la usa solo para redactar la confirmación, que el usuario siempre valida.
-- **Prueba de punta a punta** (`python -m src.probar_conversaciones`: 99 mensajes y 35 conversaciones escritos aparte, que no se usan para entrenar):
+- **Prueba de punta a punta con M3** (`python -m src.probar_conversaciones`: 99 mensajes y 35 conversaciones escritos aparte, que no se usan para entrenar):
   - exactitud del tipo 92,0 % (F1-macro 0,919); con el modelo anterior, 85,1 %;
   - el bot decide solo en el 89 % de las PQRS, con 95,5 % de exactitud;
   - 35 de 35 conversaciones terminan como se espera;
   - urgencias detectadas: 6 de 8.
+  - Con BETO y las reglas de urgencia ampliadas (`results/conversaciones/20261202-2354_ed5919a65bbd`): exactitud del tipo 98,9 % (F1-macro 0,986) y 35 de 35 conversaciones. Su 8 de 8 en urgencias no mide generalización (ver Limitaciones).
 - **Wayuunaiki** (`python -m src.evaluar_traductor`, con wayuunaiki generado por el traductor a partir de esos mensajes, como aproximación): el tipo se acierta en el 37,9 % con solo el glosario y en el 69,0 % con el traductor wayuunaiki → español (`app/traductor_wayuu.py`).
 - Las métricas en `notebooks/02_modelado_PQRS.ipynb` corresponden al dataset anterior (≈ 3.100 mensajes); los valores vigentes son los de `results/`, que regeneran `python -m src.ajustar` y `python -m src.entrenar`.
 
@@ -125,7 +128,6 @@ results/              métricas, bitácora y figuras
 models/               modelo entrenado (no versionado; se regenera)
 docs/
   DESPLIEGUE_WHATSAPP.md   conectar el bot a un número de WhatsApp
-  PLAN_DE_COMMITS_FASE3.md orden de commits de esta fase
 Dockerfile            imagen del servicio (entrena el modelo al construirse)
 .env.example          variables de entorno necesarias (copiar a .env)
 ```
@@ -139,7 +141,7 @@ pip install -r requirements.txt
 
 python -m src.ajustar              # (opcional) reajusta hiperparámetros, ≈ 4 min; copiar los mejores a src/config.py
 python -m src.entrenar             # entrena, evalúa y guarda el modelo (≈ 2 min en CPU; --rapido omite las 10 particiones)
-python -m pytest                   # 194 pruebas (las del bot se omiten si no hay modelo entrenado)
+python -m pytest                   # 239 pruebas (las del bot se omiten si no hay modelo entrenado)
 python -m app.simular              # conversar con el bot en la terminal, sin WhatsApp
 ```
 
@@ -175,7 +177,7 @@ Para ejecutar el notebook 01 se necesita el corpus en `data/external/wayuu.zip`.
 ## Limitaciones
 
 - Datos sintéticos generados por plantillas: vocabulario reducido y métricas optimistas. La ampliación a 10.728 mensajes es combinatoria (mismas ideas con otras palabras), así que suma menos diversidad de la que sugiere el tamaño.
-- La clase *Otro* (saludos, agradecimientos, fuera de dominio) es la más débil: el bot tiende a tratarla como queja.
+- En M3, la clase *Otro* (saludos, agradecimientos, fuera de dominio) es la más débil: tiende a tratarla como queja. BETO la reconoce, pero casi nunca duda y descarta con confianza alta algunas PQRS muy cortas («pésima atención», «cita odontología»).
 - El test externo lo redactó el mismo equipo que diseñó las plantillas.
 - Glosario wayuunaiki pequeño y sin validar; faltan términos clave (*hospital, cita, vacuna, salud*).
 - La regla de urgencias es una lista de frases, no un modelo: no reemplaza el triage.
