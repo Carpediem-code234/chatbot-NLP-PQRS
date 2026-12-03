@@ -61,6 +61,7 @@ cp .env.example .env
 
 - `.env` está en `.gitignore`: **nunca lo subas al repositorio**.
 - El servicio lee el `.env` **al arrancar**: si lo cambias (por ejemplo, un token nuevo), **reinicia el servidor**.
+  Mientras desarrollas, `python -m app.desarrollo` (en vez de `uvicorn`) lo reinicia solo al cambiar el `.env` o un `.py` de `app/` o `src/`.
 
 ## 4. Levantar el servidor con una URL pública
 

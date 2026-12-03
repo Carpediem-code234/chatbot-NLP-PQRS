@@ -99,6 +99,7 @@ notebooks/
 app/                  Fase 3: chatbot de WhatsApp
   main.py             API FastAPI: webhook de WhatsApp, /api/clasificar, /api/pqrs (admin), /health
   modelo.py           modelo del bot (M3 o BETO con M3 de respaldo)
+  desarrollo.py       servidor de desarrollo: se reinicia solo al cambiar el .env o el código
   dialogo.py          conversación: clasificar → confirmar / menú → documento → radicar; consultar radicado
   seguridad.py        reglas de urgencia y de agente (basadas en las de la rama Whatsapp-Api-integracion)
   mensajes.py         textos en lenguaje sencillo
