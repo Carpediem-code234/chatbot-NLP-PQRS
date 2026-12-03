@@ -10,7 +10,7 @@ Chatbot de procesamiento de lenguaje natural (NLP) que recibe **Peticiones, Quej
 |---|---|---|
 | 1 · Datos y EDA | Fuentes de datos, EDA del corpus español–wayuunaiki, cobertura de salud, glosario, dataset PQRS sintético y su EDA | ✅ `notebooks/01_…` |
 | 2 · Desarrollo y modelado | Preprocesamiento, partición sin fuga, baseline + modelo propuesto, ajuste de hiperparámetros, evaluación | ✅ `notebooks/02_…`, `src/` |
-| 2 · BETO (BERT en español) | Código listo; requiere GPU | ⏳ ejecutar en Colab |
+| 2 · BETO (BERT en español) | Entrenado en Colab y comparado con M3 (`results/beto/`): cumple los 4 criterios fijados, incluida la latencia en el equipo del bot (p95 78 ms) | ✅ `notebooks/04_…`, `notebooks/05_…`; se activa con `MODELO_PATH`, con M3 de respaldo (`app/modelo.py`) |
 | 3 · Integración y despliegue | Bot en WhatsApp Business (Cloud API), API documentada, radicación de PQRS | ✅ `app/`, [`docs/DESPLIEGUE_WHATSAPP.md`](docs/DESPLIEGUE_WHATSAPP.md) |
 
 ## Cómo funciona
@@ -27,6 +27,7 @@ mensaje de WhatsApp
    ├─ normalización: minúsculas, sin tildes, abreviaturas (q, xq, pa), ortografía (sita→cita),
    │                 wayuunaiki→español con glosario (tottoolu→médico, ayuulii→enfermo)
    ├─ modelo M3: TF-IDF palabras ∪ n-gramas de caracteres ∪ rasgos estructurales → SVM calibrada
+   │  (con MODELO_PATH=models/beto/modelo_beto.joblib: BETO, τ 0,70, y M3 de respaldo)
    │
    └─ R2  ¿confianza < τ (0,65)? ──► preguntar con botones: pedir / queja / reclamo / sugerencia
           si no ──► "Entendí que es un reclamo sobre un medicamento que no te entregaron. ¿Es correcto?"
@@ -92,8 +93,12 @@ data/
 notebooks/
   01_EDA_corpus_wayuu_y_PQRS.ipynb    Fase 1: fuentes, EDA, calidad de datos, glosario, dataset PQRS
   02_modelado_PQRS.ipynb              Fase 2: preprocesamiento, modelos, ajuste, evaluación, BETO
+  03_traductor_wayuu_colab.ipynb      Fase 3: conversión del traductor wayuunaiki → español de Uniandes (Colab)
+  04_beto_colab.ipynb                 Fase 3: BETO con la partición y la regla τ del bot, frente a M1 y M3 (Colab, GPU)
+  05_beto_ct2_colab.ipynb             Fase 3: BETO convertido a CTranslate2 int8, para usarlo en CPU sin torch (Colab, GPU)
 app/                  Fase 3: chatbot de WhatsApp
   main.py             API FastAPI: webhook de WhatsApp, /api/clasificar, /api/pqrs (admin), /health
+  modelo.py           modelo del bot (M3 o BETO con M3 de respaldo)
   dialogo.py          conversación: clasificar → confirmar / menú → documento → radicar; consultar radicado
   seguridad.py        reglas de urgencia y de agente (basadas en las de la rama Whatsapp-Api-integracion)
   mensajes.py         textos en lenguaje sencillo
@@ -156,9 +161,15 @@ API documentada en `http://localhost:8000/docs`. Para conectarlo a un número de
 | `GET /api/eventos` | urgencias detectadas, solicitudes de agente, notas de voz |
 | `GET /health` | estado del servicio |
 
-`python -m src.generar_dataset` regenera las primeras 3.165 filas del CSV versionado (plantillas, ruido y audio transcrito) con la semilla por defecto; hay una prueba que lo verifica. Las 7.566 filas de la ampliación (`fuente = sintetico_combinatorio_v2`) aún **no tienen script generador** en el repositorio.
+`python -m src.generar_dataset` regenera las primeras 3.165 filas del CSV versionado (plantillas, ruido y audio transcrito) con la semilla por defecto; hay una prueba que lo verifica. ⚠️ Sin `--salida` **reemplaza el CSV completo por solo esas 3.165 filas**: usa `--salida otro.csv`, o `generar_dataset_v2` para tener el dataset entero. Las 7.563 filas de la ampliación (`fuente = sintetico_combinatorio_v2`) las genera `python -m src.generar_dataset_v2`, que **sobrescribe** `data/raw/pqrs_salud_sintetico.csv` con las 10.728 filas (las 3.165 primeras más la ampliación). Con los valores por defecto reproduce el archivo versionado byte a byte (comprobado el 2026-12-02; esta parte aún no tiene prueba automática).
 
-Para ejecutar el notebook 01 se necesita el corpus en `data/external/wayuu.zip`. El modelo BETO (notebook 02, §8) se ejecuta en Google Colab con GPU cambiando `RUN_BERT = True`.
+Para ejecutar el notebook 01 se necesita el corpus en `data/external/wayuu.zip`. El modelo BETO (notebook 02, §8) se ejecuta en Google Colab con GPU cambiando `RUN_BERT = True`; esa sección usa su propia partición. La comparación con el protocolo del bot está en `notebooks/04_beto_colab.ipynb`: se abre en Colab con GPU, se ejecuta completo y sus salidas se miden aquí con `python -m src.tabla_predicciones construir results/beto` y `python -m src.probar_conversaciones --modelo models/beto_tabla.joblib`, sin instalar torch. Ese modelo «tabla» solo conoce los textos de prueba. Para usar BETO con mensajes nuevos, `notebooks/05_beto_ct2_colab.ipynb` lo convierte a CTranslate2; `beto_ct2.zip` se descomprime en `models/beto/` y `python -m src.evaluar_beto` comprueba que prediga lo mismo que PyTorch y mide latencia y memoria.
+
+**BETO en el bot.** Se activa con `MODELO_PATH=models/beto/modelo_beto.joblib` en el `.env` y se desactiva quitando esa línea. Si BETO no carga o falla, responde M3. Si BETO va a descartar un mensaje como *Otro* (y no es un saludo), M3 también debe verlo como *Otro* sin dudar; si no, el bot ofrece el menú. Límites medidos:
+
+- Con 46 frases nuevas escritas para esto (`data/beto/frases_descarte.csv`, `python -m src.evaluar_beto --descartes`), la consulta a M3 **no rescató** ninguna de las 2 quejas que BETO descarta («esa enfermera es muy atravesada»): los dos modelos fallan en lo mismo, porque comparten los datos. Envió al menú 1 de los 22 mensajes que sí eran *Otro*.
+- En las predicciones de test del notebook 04 rescató 2 de las 4 PQRS descartadas, pero habría enviado al menú 141 de 181 mensajes *Otro*, casi todos felicitaciones de plantillas que M3 no había visto. Los modelos finales sí las vieron.
+- `#nuevo` reentrena M3 (el respaldo), no BETO: para BETO hay que volver a correr el notebook 05 con los datos publicados y su nueva huella (`python -m src.tabla_predicciones huella`).
 
 ## Limitaciones
 

@@ -330,7 +330,7 @@ def resumir(dm: pd.DataFrame, dc: pd.DataFrame, modelo, ruta_modelo: Path) -> tu
     datos = {
         "fecha": datetime.now().isoformat(timespec="seconds"),
         "modelo": {"archivo": str(ruta_modelo), "modificado": datetime.fromtimestamp(ruta_modelo.stat().st_mtime).isoformat(timespec="minutes"),
-                   "sha256": hashlib.sha256(ruta_modelo.read_bytes()).hexdigest()[:12], "tau": modelo.tau,
+                   "sha256": hashlib.sha256(ruta_modelo.read_bytes()).hexdigest()[:12], "tau": modelo.tau, "en_el_bot": modelo.nombre,
                    "intenciones_del_modelo": len(clases_int)},
         "n_mensajes": len(dm), "n_conversaciones": len(dc), "contaminacion_exacta": cont,
         "modelo_tipo": {"n": len(con_tipo), "exactitud": accuracy_score(con_tipo.tipo_real, con_tipo.tipo_pred),
@@ -454,6 +454,8 @@ def main():
         with TestClient(crear_app(cfg, wa)) as cliente:
             bot = Bot(cliente, wa)
             modelo = cliente.app.state.modelo
+            if getattr(modelo, "principal", modelo).ruta.resolve() != a.modelo.resolve():
+                raise SystemExit(f"No se pudo cargar {a.modelo} y el bot cayó a {modelo.nombre}: no se mide nada.")
             dm = probar_mensajes(bot, modelo, casos["mensajes"])
             dc = probar_conversaciones(bot, casos["conversaciones"])
 

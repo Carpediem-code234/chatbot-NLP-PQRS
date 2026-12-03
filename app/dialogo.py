@@ -7,7 +7,8 @@ Estados de una conversación:
     menu_principal    → tras el saludo: 1 poner una PQRS · 2 ver mi trámite · 3 hablar con una persona (con botones)
     describiendo      → el usuario eligió poner una PQRS y se le pidió que cuente qué pasó
     confirmando       → el modelo propuso un tipo de PQRS con confianza ≥ τ; se pide confirmar (1 Sí / 2 No)
-    eligiendo_tipo    → confianza < τ o el usuario dijo que no: menú 1-4 (regla R2)
+    eligiendo_tipo    → el modelo duda (confianza < τ, o M3 no ve como Otro lo que BETO descartaría) o el usuario dijo
+                        que no: menú 1-4 (regla R2)
     pidiendo_documento→ se pide el documento para radicar
     pidiendo_radicado → el usuario quiere saber cómo va su trámite
     algo_mas          → terminó un trámite: 1 otra cosa (menú) · 2 terminar (despedida)
@@ -22,17 +23,15 @@ acepte no se guarda nada de lo que escribe. Luego van la regla de agente y las p
 import logging
 import re
 
-import joblib
-import pandas as pd
-
 from app import mensajes, mensajes_wayuu
 from app.almacen import ANULABLES, Almacen
 from app.formulario_admin import FormularioAdmin
 from app.inactividad import cerrar_conversacion
+from app.modelo import Modelo
 from app.traductor_wayuu import es_wayuunaiki, traduccion_util
 from app.reentrenamiento import Reentrenador
 from app.seguridad import revisar
-from src.preprocesamiento import cargar_way2esp, normalizar, preparar
+from src.preprocesamiento import cargar_way2esp, normalizar
 
 log = logging.getLogger("pqrs-bot")
 M = mensajes.ACTIVO                # textos en el idioma del usuario (español si no hay traducción validada)
@@ -72,21 +71,6 @@ SALUDOS = {"hola", "ola", "buenas", "buenos dias", "buenas tardes", "buenas noch
 CAMBIAR_IDIOMA = {"idioma", "cambiar idioma", "wayuunaiki", "language"}
 IDIOMAS = {"1": "es", "espanol": "es", "2": "way", "wayuunaiki": "way", "wayuu": "way"}
 RADICADO_RE = re.compile(r"pqrs\W*(\d{8})\W*(\d{1,5})", re.I)
-
-
-class Modelo:
-    """Envuelve el modelo M3 entrenado en la Fase 2 (models/modelo_pqrs_m3.joblib)."""
-
-    def __init__(self, ruta):
-        art = joblib.load(ruta)
-        self.m_tipo, self.m_int, self.tau = art["tipo"], art["intencion"], float(art["tau"])
-
-    def predecir(self, texto: str) -> dict:
-        fila = preparar(pd.DataFrame({"texto": [texto]}))
-        p = self.m_tipo.predict_proba(fila)[0]
-        return {"tipo": str(self.m_tipo.classes_[p.argmax()]), "confianza": float(p.max()),
-                "intencion": str(self.m_int.predict(fila)[0]),
-                "probabilidades": {str(c): round(float(v), 3) for c, v in zip(self.m_tipo.classes_, p)}}
 
 
 def _tiene_way(texto: str) -> bool:
@@ -134,14 +118,19 @@ class Dialogo:
             self.formulario.al_guardar = self._pedir_reentreno
 
     def _pedir_reentreno(self, tel):
+        cual = "el modelo" if self.modelo.reentrenable else "el modelo de respaldo (M3)"
         if self.reentrenador.lanzar(tel):
-            return "⏳ Reentrenando el modelo con el nuevo dato (1–2 min). Te aviso al terminar."
+            return f"⏳ Reentrenando {cual} con el nuevo dato (1–2 min). Te aviso al terminar."
         return "⏳ Ya hay un reentrenamiento en curso; al terminar se hará otro que incluye este dato."
 
     def _fin_reentreno(self, tel, ok, resumen):
         if ok:
-            self.modelo = Modelo(self.modelo_path)                 # recarga en caliente, sin reiniciar
-            self.notificar(tel, f"✅ *Modelo actualizado*\n{resumen}")
+            self.modelo = self.modelo.recargar()                   # recarga en caliente, sin reiniciar
+            if self.modelo.reentrenable:
+                self.notificar(tel, f"✅ *Modelo actualizado*\n{resumen}")
+            else:
+                self.notificar(tel, f"✅ *Modelo de respaldo (M3) actualizado*\n{resumen}\n"
+                                    "⚠️ El bot responde con BETO, que *no cambió*: se entrena aparte, en Colab.")
         else:
             self.notificar(tel, f"⚠️ El reentrenamiento falló; sigo con el modelo anterior.\n{resumen}")
 
@@ -407,7 +396,7 @@ class Dialogo:
             return [M.PEDIR_DESCRIPCION]
         if len(norm.split()) < 3 and not datos.get("pidio_detalle"):   # "ok", "si", "hola": no es una descripción
             pred = self.modelo.predecir(texto)
-            if pred["tipo"] == "Otro" or pred["confianza"] < self.modelo.tau:
+            if pred["tipo"] == "Otro" or pred["duda"]:
                 self.db.guardar_conversacion(tel, "describiendo", {"pidio_detalle": True})
                 return [M.PEDIR_MAS_DETALLE]
         self.db.guardar_conversacion(tel, "inicio")
@@ -427,7 +416,7 @@ class Dialogo:
         tipo, conf, intencion = pred["tipo"], pred["confianza"], pred["intencion"]
 
         # regla R2: preguntar en vez de adivinar (también si el usuario ya dijo que es una PQRS y el modelo no lo ve)
-        if conf < self.modelo.tau or (quiere_pqrs and tipo == "Otro"):
+        if pred["duda"] or (quiere_pqrs and tipo == "Otro"):
             self.db.guardar_conversacion(tel, "eligiendo_tipo", {"descripcion": texto, "intencion": intencion,
                                                                  "confianza": conf, "traduccion": traduccion})
             return aviso + [M.MENU]

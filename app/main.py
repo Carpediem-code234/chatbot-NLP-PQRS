@@ -18,9 +18,11 @@ from app.almacen import ESTADOS_PQRS, Almacen
 from app import traductor_wayuu
 from app.inactividad import revisar_inactivas
 from app.config import Config
-from app.dialogo import Dialogo, Modelo
+from app.dialogo import Dialogo
+from app.modelo import cargar_modelo
 from app.seguridad import revisar
 from app.whatsapp import ClienteWhatsApp, extraer_mensajes, verificar_firma
+from src.config import MODELO
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("pqrs-bot")
@@ -29,7 +31,7 @@ DESCRIPCION = """
 Chatbot incluyente de **Peticiones, Quejas, Reclamos y Sugerencias (PQRS)** en salud por **WhatsApp Business**.
 
 * `GET/POST /webhook` — integración con WhatsApp Cloud API (Meta).
-* `POST /api/clasificar` — clasifica un mensaje con el modelo M3 + reglas de seguridad (sin radicar nada).
+* `POST /api/clasificar` — clasifica un mensaje con el modelo del bot + reglas de seguridad (sin radicar nada).
 * `/api/pqrs` — consulta y gestión de las PQRS radicadas (requiere cabecera `X-Admin-Token`).
 """
 
@@ -57,17 +59,17 @@ def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
     @asynccontextmanager
     async def vida(app: FastAPI):
         cfg.advertencias()
-        if not cfg.modelo_path.exists():
+        if not cfg.modelo_path.exists() and not MODELO.exists():
             raise RuntimeError(f"No existe el modelo {cfg.modelo_path}. Ejecuta primero: python -m src.entrenar")
         app.state.db = Almacen(cfg.db_path)
         app.state.db.limpiar_procesados()
-        app.state.modelo = Modelo(cfg.modelo_path)
+        app.state.modelo = cargar_modelo(cfg.modelo_path)
         app.state.dialogo = Dialogo(app.state.db, app.state.modelo, cfg.minutos_sesion, cfg.admins_wa,
             modelo_path=cfg.modelo_path, notificar=_notificador(app),
             exigir_consentimiento=cfg.exigir_consentimiento,
             traductor=traductor_wayuu.obtener() if cfg.usar_traductor else None)
         app.state.wa = cliente or ClienteWhatsApp(cfg.wa_token, cfg.phone_number_id, cfg.graph_version)
-        log.info("Bot listo · modelo %s · τ=%.2f · BD %s", cfg.modelo_path.name, app.state.modelo.tau, cfg.db_path)
+        log.info("Bot listo · modelo %s · τ=%.2f · BD %s", app.state.modelo.nombre, app.state.modelo.tau, cfg.db_path)
         vigilante = asyncio.create_task(_vigilar_inactividad(app, cfg))
         yield
         vigilante.cancel()
@@ -134,9 +136,8 @@ def crear_app(config: Config | None = None, cliente=None) -> FastAPI:
         regla = revisar(e.texto)
         if regla:
             return {"accion": f"regla_{regla}"}
-        pred = request.app.state.modelo.predecir(e.texto)
-        pred["accion"] = "preguntar_menu" if pred["confianza"] < request.app.state.modelo.tau else "confirmar_tipo"
-        pred["tau"] = request.app.state.modelo.tau
+        pred = request.app.state.dialogo.modelo.predecir(e.texto)      # el del diálogo: se recarga tras reentrenar
+        pred["accion"] = "preguntar_menu" if pred["duda"] else "confirmar_tipo"
         return pred
 
     @app.get("/api/pqrs", tags=["Administración"], dependencies=[Depends(admin)], summary="Listar PQRS radicadas")

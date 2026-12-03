@@ -23,7 +23,8 @@ class Config:
     # Servicio
     admin_token: str = field(default_factory=lambda: os.getenv("ADMIN_TOKEN", "").strip())
     db_path: Path = field(default_factory=lambda: Path(os.getenv("DB_PATH", str(RAIZ / "data" / "pqrs.db"))))
-    modelo_path: Path = field(default_factory=lambda: Path(os.getenv("MODELO_PATH", str(MODELO))))
+    # M3 si está vacía. Una ruta relativa se toma desde la raíz del proyecto (por ejemplo models/beto/modelo_beto.joblib)
+    modelo_path: Path = field(default_factory=lambda: RAIZ / (os.getenv("MODELO_PATH", "").strip() or MODELO))
     minutos_sesion: int = field(default_factory=lambda: int(os.getenv("MINUTOS_SESION", "30")))
         # Números que pueden usar #nuevo (formato 57XXXXXXXXXX, separados por coma)
     admins_wa: frozenset = field(default_factory=lambda: frozenset(

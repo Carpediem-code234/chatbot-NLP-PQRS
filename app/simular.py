@@ -7,13 +7,14 @@ from pathlib import Path
 
 from app.almacen import Almacen
 from app.config import Config
-from app.dialogo import Dialogo, Modelo
+from app.dialogo import Dialogo
+from app.modelo import cargar_modelo
 
 
 def main():
     cfg = Config()
     db = Almacen(Path(tempfile.mkdtemp()) / "simulacion.db")
-    bot = Dialogo(db, Modelo(cfg.modelo_path))
+    bot = Dialogo(db, cargar_modelo(cfg.modelo_path))
     print("Simulador del chatbot PQRS (Ctrl+C para salir). Escribe como lo harías por WhatsApp.\n")
     while True:
         try:

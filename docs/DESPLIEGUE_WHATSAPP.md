@@ -56,6 +56,7 @@ cp .env.example .env
 | `MINUTOS_SESION` | minutos sin respuesta tras los que se cierra una conversación (30) |
 | `MINUTOS_AVISO` | minutos sin respuesta tras los que el bot pregunta "¿sigues ahí?" (10) |
 | `USAR_TRADUCTOR_WAYUU` | `1` usa el traductor si está instalado; `0` lo desactiva |
+| `MODELO_PATH` | *(opcional)* modelo del bot. Vacía: M3. `models/beto/modelo_beto.joblib`: BETO con M3 de respaldo. Una ruta relativa se cuenta desde la raíz del proyecto |
 | `ADMIN_WA` | *(opcional)* números `57XXXXXXXXXX` separados por coma que pueden usar `#nuevo`. Sin ella, `#nuevo` queda desactivado |
 
 - `.env` está en `.gitignore`: **nunca lo subas al repositorio**.
@@ -98,7 +99,7 @@ docker run -d --name pqrs-bot -p 8000:8000 --env-file .env -e DB_PATH=/srv/datos
 - **Base de datos:** el volumen `pqrs-datos` la conserva entre reinicios. `-e DB_PATH=...` va después de `--env-file` para que la base quede en el volumen aunque tu `.env` traiga otra ruta.
 - **Comentarios en el `.env`:** `--env-file` de Docker no entiende comentarios al final de la línea (`VAR=valor  # comentario`): el comentario quedaría dentro del valor. Cada comentario debe ir en su propia línea.
 - **Traductor:** se monta en solo lectura (la línea `-v .../traductor_wayuu`). Si no lo tienes, quita esa línea y el bot usará el glosario.
-- **Modelo:** se entrena al construir la imagen, con los datos de `data/raw/`. Lo que se agregue con `#nuevo` se pierde al recrear el contenedor.
+- **Modelo:** se entrena al construir la imagen, con los datos de `data/raw/`. Lo que se agregue con `#nuevo` se pierde al recrear el contenedor. Es M3: BETO no está en la imagen y su `.joblib` guarda rutas de este equipo. Con `MODELO_PATH` apuntando a BETO, el contenedor usaría M3 y lo diría en el registro.
 - **Imagen:** solo instala las dependencias del servicio (no jupyter, gráficos ni pytest) y corre con un usuario sin privilegios.
 
 Comprueba que responde: `https://TU-URL/health` → `{"ok": true}`.
