@@ -24,4 +24,4 @@ HP_M2 = {"alpha": 0.3}
 HP_M3 = {"C": 0.1, "char_rng": (3, 5), "usar_meta": True}
 
 # El umbral τ de la regla R2 no se fija aquí: `python -m src.entrenar` lo elige en validación
-# (menor τ con accuracy >= 90 % en lo que el modelo decide solo) y lo guarda junto al modelo.
+# (menor τ con accuracy >= 95 % en lo que el modelo decide solo) y lo guarda junto al modelo.
