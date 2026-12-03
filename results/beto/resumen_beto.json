@@ -1,0 +1,95 @@
+{
+  "fecha": "2026-12-03 03:10",
+  "repositorio": "FASE-3-Mejoras@bb50dbd",
+  "modelo_hf": "dccuchile/bert-base-spanish-wwm-cased",
+  "hiperparametros": {
+    "texto": "texto_norm",
+    "max_tokens": 128,
+    "lr": 2e-05,
+    "epocas": 3,
+    "lote": 32,
+    "semillas": [
+      42,
+      43,
+      44
+    ],
+    "pesos_de_clase": "balanceados"
+  },
+  "particion": {
+    "d": 9830,
+    "train": 5906,
+    "val": 2070,
+    "test": 1854,
+    "externo": 68,
+    "huella": "de3709050d6ff45d"
+  },
+  "particion_igual_a_la_local": true,
+  "tau": 0.7,
+  "tau_por_semilla": [
+    0.6,
+    0.7,
+    0.8
+  ],
+  "tau_m3_aqui": 0.65,
+  "temperatura": {
+    "tipo": 1.6013846089329582,
+    "intencion": 1.139617548203979
+  },
+  "latencia_cpu_colab": {
+    "p50_ms": 118.1,
+    "p95_ms": 128.4,
+    "hilos_cpu": 1
+  },
+  "tamano_mb_por_modelo": 439,
+  "segundos_entrenamiento": [
+    {
+      "tarea": "tipo",
+      "semilla": 42,
+      "segundos": 70
+    },
+    {
+      "tarea": "intencion",
+      "semilla": 42,
+      "segundos": 61
+    },
+    {
+      "tarea": "tipo",
+      "semilla": 43,
+      "segundos": 57
+    },
+    {
+      "tarea": "intencion",
+      "semilla": 43,
+      "segundos": 57
+    },
+    {
+      "tarea": "tipo",
+      "semilla": 44,
+      "segundos": 57
+    },
+    {
+      "tarea": "intencion",
+      "semilla": 44,
+      "segundos": 58
+    },
+    {
+      "tarea": "tipo (final)",
+      "semilla": 42,
+      "segundos": 97
+    },
+    {
+      "tarea": "intencion (final)",
+      "semilla": 42,
+      "segundos": 97
+    }
+  ],
+  "gpu": "Tesla T4",
+  "versiones": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.23.0",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  }
+}
