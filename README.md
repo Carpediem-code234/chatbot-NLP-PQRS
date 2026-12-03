@@ -83,7 +83,7 @@ F1-macro en la clasificación del **tipo de PQRS** (5 clases). Modelo reentrenad
   - urgencias detectadas: 6 de 8.
   - Con BETO y las reglas de urgencia ampliadas (`results/conversaciones/20261202-2354_ed5919a65bbd`): exactitud del tipo 98,9 % (F1-macro 0,986) y 35 de 35 conversaciones. Su 8 de 8 en urgencias no mide generalización (ver Limitaciones).
 - **Wayuunaiki** (`python -m src.evaluar_traductor`, con wayuunaiki generado por el traductor a partir de esos mensajes, como aproximación): el tipo se acierta en el 37,9 % con solo el glosario y en el 69,0 % con el traductor wayuunaiki → español (`app/traductor_wayuu.py`).
-- Las métricas en `notebooks/02_modelado_PQRS.ipynb` corresponden al dataset anterior (≈ 3.100 mensajes); los valores vigentes son los de `results/`, que regeneran `python -m src.ajustar` y `python -m src.entrenar`.
+- `notebooks/02_modelado_PQRS.ipynb` se ejecutó con el dataset actual, pero con su propia partición (87 / 6 / 7 %), así que sus métricas no son comparables con estas; los valores vigentes son los de `results/`, que regeneran `python -m src.ajustar` y `python -m src.entrenar`.
 
 Bitácora de experimentos: `results/experimentos.csv` · métricas: `results/resultados_modelos.csv` · figuras: `results/figuras/`.
 
